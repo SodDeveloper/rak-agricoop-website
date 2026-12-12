@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="AGRICOOP – RAK Cooperative Agricultural. Fertilisers, biostimulants, seeds, feed and technical advice from Al Digdaga, Ras Al Khaimah."
+    />
+    <meta property="og:title" content="AGRICOOP – RAK Cooperative Agricultural" />
+    <meta
+      property="og:description"
+      content="A scroll-told introduction to the Ras Al Khaimah cooperative: soil, nutrition, and the packs on the shelf."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://soddeveloper.github.io/rak-agricoop-website/media/hero-palms.webp" />
+    <meta name="theme-color" content="#070F0A" />
+    <title>AGRICOOP – RAK Cooperative Agricultural</title>
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="preload" as="image" href="%BASE_URL%media/hero-palms.webp" />
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search)
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (q.has('static') || reduce) document.documentElement.classList.add('is-static')
+        var lang = q.get('lang')
+        if (lang !== 'ar' && lang !== 'en') {
+          try { lang = localStorage.getItem('agricoop-lang') } catch (e) { lang = null }
+        }
+        if (lang === 'ar') {
+          document.documentElement.lang = 'ar'
+          document.documentElement.dir = 'rtl'
+          document.title = 'أجريكوب – جمعية رأس الخيمة التعاونية الزراعية'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
