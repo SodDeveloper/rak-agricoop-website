@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Privacy policy (draft) – AGRICOOP</title>
+    <meta
+      name="description"
+      content="Draft privacy policy for the AGRICOOP – RAK Cooperative Agricultural preview website, awaiting the cooperative's approval."
+    />
+    <meta name="theme-color" content="#F2ECDF" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        var q = new URLSearchParams(location.search)
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        root.classList.add(q.has('static') || reduce ? 'is-static' : 'is-motion')
+        var lang = q.get('lang')
+        if (lang !== 'ar' && lang !== 'en') {
+          try {
+            lang = localStorage.getItem('agricoop-lang')
+          } catch (e) {
+            lang = null
+          }
+        }
+        if (lang === 'ar') {
+          root.lang = 'ar'
+          root.dir = 'rtl'
+          document.title = 'سياسة الخصوصية (مسودة) – أجريكوب'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif">
+        Privacy policy (draft) for AGRICOOP – RAK Cooperative Agricultural. Questions: info@rakagriculture.com.
+      </p>
+    </noscript>
+    <script type="module" src="/src/privacy.tsx"></script>
+  </body>
+</html>

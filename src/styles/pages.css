@@ -1,0 +1,121 @@
+.page-hdr {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  background: color-mix(in srgb, var(--parchment) 86%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.page-hdr .lang-toggle {
+  --pill: transparent;
+  --pill-bd: var(--line);
+}
+
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(5rem, 10vw, 8rem);
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+}
+
+.page-head {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.page-updated {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+:root[lang='ar'] .page-updated {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.page-body {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.page-section {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-num {
+  grid-row: 1 / span 2;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--green);
+  padding-top: 0.35rem;
+}
+
+.page-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+:root[lang='ar'] .page-section h2 {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.page-section p {
+  color: var(--ink-2);
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+:root[lang='ar'] .page-section p {
+  line-height: 1.95;
+}
+
+.page.is-404 {
+  min-height: calc(100vh - var(--header-h));
+  align-content: center;
+  gap: 1.4rem;
+}
+
+.nf-code {
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-weight: 780;
+  font-stretch: 75%;
+  font-size: clamp(7rem, 22vw, 16rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  background: linear-gradient(180deg, var(--green) 0%, var(--emerald) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+
+.nf-actions .btn-ghost {
+  color: var(--ink);
+}

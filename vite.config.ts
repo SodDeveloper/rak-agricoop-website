@@ -1,23 +1,38 @@
-import { copyFileSync, writeFileSync } from 'node:fs'
-import { defineConfig } from 'vite'
+import { existsSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 
-function githubPages() {
+const root = fileURLToPath(new URL('.', import.meta.url))
+const raw = process.env.PAGES_BASE_PATH ?? '/rak-agricoop-website'
+const base = raw.endsWith('/') ? raw : `${raw}/`
+
+// GitHub Pages serves directories by their index.html, so /privacy/ must exist as a real file.
+function pagesArtifacts(): Plugin {
   return {
-    name: 'github-pages',
-    apply: 'build' as const,
+    name: 'pages-artifacts',
+    apply: 'build',
     closeBundle() {
-      copyFileSync('dist/index.html', 'dist/404.html')
-      writeFileSync('dist/.nojekyll', '')
+      writeFileSync(`${root}dist/.nojekyll`, '')
+      for (const file of ['index.html', 'privacy/index.html', '404.html']) {
+        if (!existsSync(`${root}dist/${file}`)) throw new Error(`Missing dist/${file}`)
+      }
     },
   }
 }
 
-const raw = process.env.PAGES_BASE_PATH ?? '/rak-agricoop-website'
-const base = raw.endsWith('/') ? raw : `${raw}/`
-
 export default defineConfig({
   base,
-  plugins: [react(), tailwindcss(), githubPages()],
+  plugins: [react(), pagesArtifacts()],
+  build: {
+    target: 'es2022',
+    assetsInlineLimit: 0,
+    rolldownOptions: {
+      input: {
+        main: `${root}index.html`,
+        privacy: `${root}privacy/index.html`,
+        notFound: `${root}404.html`,
+      },
+    },
+  },
 })

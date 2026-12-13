@@ -1,51 +1,85 @@
-import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import { Footer, Header, Intro, ProgressRail, SkipLink, WhatsAppFloat } from '../components/Chrome'
-import { ProductDialog } from '../components/ProductDialog'
-import { Catalogue } from '../chapters/Catalogue'
-import { Cooperative } from '../chapters/Cooperative'
-import { Hero } from '../chapters/Hero'
-import { Journey } from '../chapters/Journey'
-import { Categories, Contact, Farms, Herd, Services } from '../chapters/Later'
-import { ProductStory } from '../chapters/ProductStory'
-import { useLang } from '../context/providers'
-import { scrollToId } from '../lib/scroll'
+import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react'
+import type { ChapterId } from '../content/site'
+import { LanguageProvider, useLang } from '../lib/i18n'
+import { MotionProvider, SmoothScroll, useMotion } from '../lib/motion'
+import { ScrollTrigger } from '../lib/gsap'
+import { chapterRange, measureChapters, scrollToAnchor, scrollToY, trackScroll } from '../lib/scroll'
+import { getState } from '../lib/store'
+import { Header } from '../components/Header'
+import { Rail } from '../components/Rail'
+import { Menu } from '../components/Menu'
+import { Intro } from '../components/Intro'
+import { Footer } from '../components/Footer'
+import { Drawer } from '../components/Drawer'
+import { Land } from '../chapters/Land'
+import { Descent } from '../chapters/Descent'
+import { GradeChapter } from '../chapters/GradeChapter'
+import { Spotlight } from '../chapters/Spotlight'
+import { Shelf } from '../chapters/Shelf'
+import { Farm } from '../chapters/Farm'
+import { Services } from '../chapters/Services'
+import { Contact } from '../chapters/Contact'
 
-export function Home() {
-  const [openId, setOpenId] = useState<string | null>(null)
-  const location = useLocation()
+type Restore = { chapter: ChapterId; fraction: number } | null
+
+function Story({ restore }: { restore: RefObject<Restore> }) {
   const { lang } = useLang()
+  const motion = useMotion()
+  const first = useRef(true)
 
-  useEffect(() => {
-    const id = location.hash.replace('#', '')
-    if (!id) return
-    const timer = window.setTimeout(() => scrollToId(id), 500)
-    return () => window.clearTimeout(timer)
-  }, [location.hash, location.pathname, lang])
+  useLayoutEffect(() => {
+    ScrollTrigger.refresh()
+    measureChapters()
+    const pending = restore.current
+    if (pending) {
+      restore.current = null
+      const { start, end } = chapterRange(pending.chapter)
+      scrollToY(start + pending.fraction * (end - start), { immediate: true })
+    } else if (first.current && window.location.hash.length > 1) {
+      const id = decodeURIComponent(window.location.hash.slice(1))
+      requestAnimationFrame(() => scrollToAnchor(id, { immediate: true }))
+    }
+    first.current = false
+    trackScroll()
+  }, [lang, motion, restore])
 
   return (
     <>
-      <SkipLink />
       <Intro />
       <Header />
-      <ProgressRail />
-      <main id="main">
-        <Hero />
-        <Cooperative />
-        <Journey />
-        <div id="products">
-          <ProductStory onOpen={setOpenId} />
-          <Catalogue onOpen={setOpenId} />
-        </div>
-        <Categories />
-        <Herd />
+      <Rail />
+      <Menu />
+      <main id="main" key={`${lang}-${motion ? 'motion' : 'static'}`}>
+        <Land />
+        <Descent />
+        <GradeChapter />
+        <Spotlight />
+        <Shelf />
+        <Farm />
         <Services />
-        <Farms />
         <Contact />
       </main>
       <Footer />
-      <WhatsAppFloat />
-      <ProductDialog id={openId} onClose={() => setOpenId(null)} />
+      <Drawer />
     </>
+  )
+}
+
+export function Home() {
+  const restore = useRef<Restore>(null)
+  const capture = useCallback(() => {
+    const { chapter } = getState()
+    const { start, end } = chapterRange(chapter)
+    restore.current = { chapter, fraction: end > start ? Math.min(1, Math.max(0, (window.scrollY - start) / (end - start))) : 0 }
+  }, [])
+
+  return (
+    <MotionProvider>
+      <LanguageProvider page="home" onBeforeChange={capture}>
+        <SmoothScroll>
+          <Story restore={restore} />
+        </SmoothScroll>
+      </LanguageProvider>
+    </MotionProvider>
   )
 }
