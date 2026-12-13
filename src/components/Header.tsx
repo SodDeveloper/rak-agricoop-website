@@ -1,83 +1,55 @@
 import type { MouseEvent } from 'react'
-import { nav, name, ui, WHATSAPP, type ChapterId } from '../content/site'
-import { asset } from '../content/types'
+import { name, primaryNav, ui, type ViewId } from '../content/site'
 import { useLang } from '../lib/i18n'
-import { scrollToAnchor } from '../lib/scroll'
-import { setState, useStore } from '../lib/store'
-import { CloseIcon, MenuIcon, WhatsAppIcon } from './Icons'
+import { pathFor, useSite } from '../lib/router'
+import { BrandLockup } from './Lockup'
+import { CloseIcon, MenuIcon, SearchIcon } from './Icons'
 
-const navFor: Record<ChapterId, ChapterId | null> = {
-  land: null,
-  cooperative: 'cooperative',
-  soil: 'soil',
-  grade: 'soil',
-  products: 'products',
-  shelf: 'products',
-  farm: 'services',
-  services: 'services',
-  contact: 'contact',
-}
+const languageLabel = { en: 'Language', ar: 'اللغة' }
 
-export function jump(event: MouseEvent, id: string) {
-  event.preventDefault()
-  setState({ menu: false })
-  scrollToAnchor(id)
-}
-
-export function Emblem({ className }: { className?: string }) {
-  return (
-    <span className={`emblem ${className ?? ''}`} aria-hidden>
-      <img className="emblem-color" src={asset('brand/emblem-320.webp')} alt="" width={320} height={288} />
-      <img className="emblem-light" src={asset('brand/emblem-light-320.webp')} alt="" width={320} height={288} />
-    </span>
-  )
-}
-
-export function LangToggle({ className }: { className?: string }) {
+function LangSwitch() {
   const { lang, setLang, tr } = useLang()
-  const next = lang === 'en' ? 'ar' : 'en'
   return (
-    <button
-      type="button"
-      className={`lang-toggle ${className ?? ''}`}
-      onClick={() => setLang(next)}
-      aria-label={tr(ui.langLabel)}
-    >
-      <span lang={next}>{tr(ui.langSwitch)}</span>
-    </button>
+    <div className="lang-switch" role="group" aria-label={tr(languageLabel)}>
+      <button type="button" lang="en" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
+        EN
+      </button>
+      <button type="button" lang="ar" aria-pressed={lang === 'ar'} onClick={() => setLang('ar')}>
+        العربية
+      </button>
+    </div>
   )
 }
 
 export function Header() {
-  const { tr } = useLang()
-  const tone = useStore((s) => s.tone)
-  const scrolled = useStore((s) => s.scrolled)
-  const chapter = useStore((s) => s.chapter)
-  const menu = useStore((s) => s.menu)
-  const active = navFor[chapter]
+  const { tr, lang } = useLang()
+  const { route, navigate, menuOpen, setMenuOpen, searchOpen, setSearchOpen, embedded } = useSite()
+
+  const go = (event: MouseEvent, view: ViewId, focus?: string) => {
+    event.preventDefault()
+    navigate(view, focus)
+  }
+
+  const itemHref = (view: ViewId, focus?: string) => pathFor({ view, focus }, lang, embedded)
 
   return (
-    <header className="hdr" data-chrome data-tone={menu ? 'dark' : tone} data-scrolled={scrolled ? '' : undefined}>
-      <span className="hdr-veil" aria-hidden="true" />
+    <header className="site-hdr">
       <a className="skip-link" href="#main">
         {tr(ui.skip)}
       </a>
-      <a className="hdr-brand" href="#land" onClick={(e) => jump(e, 'land')}>
-        <Emblem />
-        <span className="hdr-word">
-          <strong>{tr(name.short)}</strong>
-          <small>{tr(name.full)}</small>
-        </span>
+      <a className="site-brand" href={itemHref('home')} onClick={(event) => go(event, 'home')}>
+        <BrandLockup />
+        <span className="sr-only">{tr(name.legal)}</span>
       </a>
 
-      <nav className="hdr-nav" aria-label={tr(ui.chapters)}>
+      <nav className="site-nav" aria-label={tr(ui.navLabel)}>
         <ul>
-          {nav.map((item) => (
+          {primaryNav.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
-                aria-current={active === item.id ? 'true' : undefined}
-                onClick={(e) => jump(e, item.id)}
+                href={itemHref(item.id)}
+                aria-current={!embedded && route.view === item.id ? 'page' : undefined}
+                onClick={(event) => go(event, item.id)}
               >
                 {tr(item.label)}
               </a>
@@ -86,23 +58,66 @@ export function Header() {
         </ul>
       </nav>
 
-      <div className="hdr-actions">
-        <LangToggle />
-        <a className="hdr-wa" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon size={17} />
-          <span>{tr(ui.whatsapp)}</span>
-        </a>
+      <div className="site-actions">
         <button
           type="button"
-          className="hdr-menu"
-          aria-expanded={menu}
-          aria-controls="menu"
-          aria-label={tr(menu ? ui.close : ui.menu)}
-          onClick={() => setState({ menu: !menu })}
+          className="search-launch"
+          aria-expanded={searchOpen}
+          aria-haspopup="dialog"
+          onClick={() => {
+            setMenuOpen(false)
+            setSearchOpen(true)
+          }}
         >
-          {menu ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+          <SearchIcon size={18} />
+          <span>{tr(ui.search)}</span>
+        </button>
+        <LangSwitch />
+        <button
+          type="button"
+          className="menu-launch"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+          <span className="sr-only">{tr(menuOpen ? ui.close : ui.menu)}</span>
         </button>
       </div>
+
+      {menuOpen ? (
+        <div className="menu-panel" id="site-menu">
+          <nav aria-label={tr(ui.navLabel)}>
+            <ul>
+              {primaryNav.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={itemHref(item.id)}
+                    aria-current={!embedded && route.view === item.id ? 'page' : undefined}
+                    onClick={(event) => go(event, item.id)}
+                  >
+                    {tr(item.label)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="menu-tools">
+            <button
+              type="button"
+              className="search-launch is-wide"
+              onClick={() => {
+                setMenuOpen(false)
+                setSearchOpen(true)
+              }}
+            >
+              <SearchIcon size={18} />
+              <span>{tr(ui.openSearch)}</span>
+            </button>
+            <LangSwitch />
+          </div>
+        </div>
+      ) : null}
     </header>
   )
 }

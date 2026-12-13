@@ -1,52 +1,55 @@
+import type { MouseEvent } from 'react'
 import {
   address,
-  chapters,
   EMAIL,
   footer,
-  name,
   PHONE_DISPLAY,
   PHONE_TEL,
+  primaryNav,
   social,
-  WHATSAPP,
   ui,
+  WHATSAPP,
   WHATSAPP_DISPLAY,
+  type ViewId,
 } from '../content/site'
 import { BASE } from '../content/types'
 import { useLang, withLang } from '../lib/i18n'
+import { pathFor, useSite } from '../lib/router'
 import { Ltr } from './Bits'
-import { Emblem, jump } from './Header'
 import { ArrowIcon, socialIcon } from './Icons'
+import { BrandLockup } from './Lockup'
 
-export function Footer({ home = true }: { home?: boolean }) {
+export function Footer() {
   const { tr, lang } = useLang()
-  const homeHref = withLang(BASE, lang)
+  const { navigate, embedded } = useSite()
+
+  const go = (event: MouseEvent, view: ViewId) => {
+    event.preventDefault()
+    navigate(view)
+  }
 
   return (
-    <footer className="ftr" data-tone="dark">
-      <div className="ftr-top">
-        <div className="ftr-brand">
-          <Emblem className="is-light" />
-          <p className="ftr-tag">{tr(footer.tagline)}</p>
+    <footer className="site-ftr">
+      <div className="site-ftr-top">
+        <div className="site-ftr-brand">
+          <BrandLockup variant="footer" />
+          <p>{tr(footer.tagline)}</p>
         </div>
-        <div className="ftr-cols">
+        <div className="site-ftr-cols">
           <div>
-            <h2 className="ftr-head">{tr(footer.explore)}</h2>
+            <h2>{tr(footer.explore)}</h2>
             <ul>
-              {chapters.slice(1).map((item) => (
+              {primaryNav.map((item) => (
                 <li key={item.id}>
-                  {home ? (
-                    <a href={`#${item.id}`} onClick={(e) => jump(e, item.id)}>
-                      {tr(item.label)}
-                    </a>
-                  ) : (
-                    <a href={`${homeHref}#${item.id}`}>{tr(item.label)}</a>
-                  )}
+                  <a href={pathFor({ view: item.id }, lang, embedded)} onClick={(event) => go(event, item.id)}>
+                    {tr(item.label)}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="ftr-head">{tr(footer.reach)}</h2>
+            <h2>{tr(footer.reach)}</h2>
             <ul>
               <li>{tr(address)}</li>
               <li>
@@ -65,8 +68,8 @@ export function Footer({ home = true }: { home?: boolean }) {
             </ul>
           </div>
           <div>
-            <h2 className="ftr-head">{tr(footer.follow)}</h2>
-            <ul className="ftr-social">
+            <h2>{tr(footer.follow)}</h2>
+            <ul className="site-ftr-social">
               {social.map((item) => {
                 const Icon = socialIcon[item.id]
                 return (
@@ -82,27 +85,25 @@ export function Footer({ home = true }: { home?: boolean }) {
           </div>
         </div>
       </div>
-
-      <p className="ftr-word" aria-hidden="true">
-        <span>{name.short.en}</span>
-        <span lang="ar" dir="rtl">
-          {name.short.ar}
-        </span>
-      </p>
-
-      <div className="ftr-base">
+      <div className="site-ftr-base">
         <p>{tr(footer.rights)}</p>
         <a href={withLang(`${BASE}privacy/`, lang)}>{tr(footer.privacy)}</a>
         <p>{tr(footer.preview)}</p>
         <p>{tr(footer.credit)}</p>
-        {home ? (
-          <a className="ftr-top-link" href="#land" onClick={(e) => jump(e, 'land')}>
+        {embedded ? null : (
+          <a
+            href="#home"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('home')
+            }}
+          >
             {tr(footer.top)}
             <ArrowIcon className="is-up" size={16} />
           </a>
-        ) : null}
+        )}
       </div>
-      {lang === 'ar' ? <p className="ftr-draft">{footer.arDraft.ar}</p> : null}
+      {lang === 'ar' ? <p className="site-ftr-draft">{footer.arDraft.ar}</p> : null}
     </footer>
   )
 }

@@ -3,6 +3,10 @@
   --parchment-2: #e8dfcb;
   --parchment-3: #ddd1b8;
   --ivory: #fbf8f1;
+  --white: #ffffff;
+  --sage: #e7f1e4;
+  --sage-deep: #d5e6d1;
+  --pale-sand: #f6efe2;
   --ink: #0f2a1c;
   --ink-2: #2b4537;
   --ink-3: rgba(15, 42, 28, 0.64);
@@ -21,7 +25,8 @@
   --soil: #23170f;
   --loam: #3b2819;
   --clay: #8a6446;
-  --sand: #c9a97c;
+  --sand: var(--pale-sand);
+  --sand-deep: #efe2cc;
   --gold: #c4b18b;
   --olive: #a4b263;
   --on-dark: #f4efe3;
@@ -49,7 +54,7 @@
   --radius-s: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --header-h: 84px;
+  --header-h: 92px;
   --app-h: 100svh;
   --track: -0.035em;
   --track-tight: -0.045em;
@@ -71,7 +76,7 @@
 
 @media (max-width: 820px) {
   :root {
-    --header-h: 68px;
+    --header-h: 80px;
     --radius: 20px;
   }
 }

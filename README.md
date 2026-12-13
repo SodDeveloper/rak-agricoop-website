@@ -1,42 +1,38 @@
 # AGRICOOP – RAK Cooperative Agricultural
 
-A bilingual (English and Arabic) scrollytelling website for the Ras Al Khaimah Cooperative Agricultural Society.
+A bilingual (English and Arabic) website for the Ras Al Khaimah Cooperative Agricultural Society.
 
 **Preview:** https://soddeveloper.github.io/rak-agricoop-website/
 
 The preview is a static site for client review. Every page carries `noindex, nofollow`, and nothing is sold online.
 
-## The story
+## The site
 
-Scrolling drives the narrative. A chapter rail on the page edge tracks progress, and the header changes tone with the section beneath it.
+Every page uses a light surface: white, ivory, pale sage or warm sand. The header carries the official cooperative mark with the AGRICOOP wordmark directly beneath it. The same lockup is in the home hero, the footer and the privacy page.
 
-| Chapter | What happens |
+| Section | What it holds |
 | --- | --- |
-| The land | Full-bleed opening over date palms beneath the Hajar mountains. On scroll, the photograph closes into an arch window. |
-| The cooperative | The arch frames the cooperative's story: founded in 2011, owned by its members, based in Al Digdaga. |
-| Into the soil | A pinned descent from the surface through topsoil, subsoil and deeper layers, with roots growing, nutrient callouts and the harvest at the end. |
-| Reading a grade | What the three numbers on a bag mean, worked through for a 25 kg bag of 20-20-20+TE. |
-| Ten packs | A pinned spotlight of the ten real product photographs, with grade readouts, pack sizes, the marks printed on each pack, and a size line-up for SaproGro. |
-| The full shelf | A filterable grid of all ten packs. Each card opens a spec drawer with everything read from the pack. |
-| The whole farm | A horizontal track through the eight wider shelves, from pesticides and seeds to animal feed and feed grains. |
-| Services | Technical advice, ordering on WhatsApp, cooperative membership, and visiting the store in Al Digdaga. |
-| Contact | Address, phone, WhatsApp, email, a map link, and an enquiry form that opens WhatsApp. |
+| Home | History, vision, mission, board seats, a draft chairman’s message, partner slots, achievements, news and sustainability. Names and news stay marked “To be confirmed”. |
+| Products | Fertilizers, pesticides, seeds, feeds, soil amendments, irrigation and equipment, with category tabs and live search. The ten photographed packs stay in the category they actually belong to. |
+| Services | Technical advice, farm management, greenhouse and irrigation projects, machinery rental, and pest control management, plus an enquiry form. |
+| Projects | Government and private project slots, case studies, and impact indicators labelled as samples until the cooperative confirms them. |
+| Knowledge Centre | A UAE / Ras Al Khaimah seasonal calendar, crop guides, technical notes, video slots for the creative team, and an FAQ accordion. |
+| About us | The cooperative’s public story, membership, governance seats and the Al Digdaga visit. |
+| Contact | Address, phone, WhatsApp, email, opening hours still to confirm, a map placeholder and an enquiry form. |
+
+Search in the header looks through products, services, projects and the knowledge centre in English and Arabic, then opens the matching section.
 
 URL switches:
 
 - `?lang=ar` opens the Arabic page (`lang="ar"`, `dir="rtl"`).
-- `?static=1` turns off scroll animation. The same static layout is used automatically when the system asks for reduced motion.
-- `?intro=0` skips the opening emblem animation.
+- `#products`, `#services`, `#projects`, `#knowledge`, `#about` and `#contact` open those sections. A second part, such as `#products/agri-20`, scrolls to that item.
 
 ## Architecture
 
 - **Build:** Vite multi-page build with three HTML entries: `index.html`, `privacy/index.html` and `404.html`. A small plugin in `vite.config.ts` writes `dist/.nojekyll` and fails the build if any of the three pages is missing.
-- **UI:** React 19 and TypeScript. Each chapter is a component in `src/chapters/` with its own stylesheet in `src/styles/`. Design tokens (colour, type scale, spacing) live in `src/styles/tokens.css`.
-- **Motion:** GSAP ScrollTrigger, SplitText and Flip. Lenis smooths the wheel on fine-pointer devices only, so touch scrolling stays native. `useScene` in `src/lib/motion.tsx` builds a chapter's timelines only when motion is on. An inline script in each HTML entry sets `is-motion` or `is-static` on `<html>` before first paint, so the static layout never flashes the animated one.
-- **Pinned scenes:** these size themselves to the first viewport height (`--app-h`), so mobile toolbars appearing and disappearing do not resize them mid-scroll.
-- **Header tone:** each section declares `data-tone="light"` or `"dark"`. The header and rail sample what lies under them and switch colour to match.
-- **Content:** all copy is in `src/content/site.ts` as `{ en, ar }` pairs. Product data is in `src/content/products.ts`.
-- **Arabic and RTL:** Arabic sets `dir="rtl"` on `<html>`. Layout uses logical CSS properties, and horizontal tracks and spotlight transitions run in the reading direction. Phone numbers and email addresses are isolated in `<bdi dir="ltr">` so they never reorder.
+- **UI:** React 19 and TypeScript. Sections live in `src/views/`. Design tokens (colour, type scale, spacing) live in `src/styles/tokens.css`.
+- **Content:** shared copy is in `src/content/site.ts` as `{ en, ar }` pairs. The newer sections are in `src/content/ia.ts`. Product data is in `src/content/products.ts`.
+- **Arabic and RTL:** Arabic sets `dir="rtl"` on `<html>`. Layout uses logical CSS properties. Phone numbers and email addresses are isolated in `<bdi dir="ltr">` so they never reorder.
 - **Type:** English uses Bricolage Grotesque, with Instrument Serif accents and IBM Plex Mono labels. Arabic uses Noto Kufi Arabic for display, IBM Plex Sans Arabic for body text and Noto Naskh Arabic for serif accents. All fonts are self-hosted.
 
 ## Media pipeline
@@ -88,6 +84,6 @@ The form builds a WhatsApp message from what the visitor typed and opens WhatsAp
 ## Checking a build
 
 1. Run `npm run build`. It must finish without TypeScript or Vite errors.
-2. Run `npm run preview` and open `/rak-agricoop-website/`, `/rak-agricoop-website/?lang=ar` and `/rak-agricoop-website/?static=1`.
+2. Run `npm run preview` and open `/rak-agricoop-website/`, `/rak-agricoop-website/?lang=ar` and `/rak-agricoop-website/#products`.
 3. Confirm that `/rak-agricoop-website/privacy/` returns HTTP 200 and that an unknown path shows the 404 page.
 4. Check phone widths from 360px up in both languages. Nothing should scroll sideways.

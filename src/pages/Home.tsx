@@ -1,85 +1,79 @@
-import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react'
-import type { ChapterId } from '../content/site'
-import { LanguageProvider, useLang } from '../lib/i18n'
-import { MotionProvider, SmoothScroll, useMotion } from '../lib/motion'
-import { ScrollTrigger } from '../lib/gsap'
-import { chapterRange, measureChapters, scrollToAnchor, scrollToY, trackScroll } from '../lib/scroll'
-import { getState } from '../lib/store'
-import { Header } from '../components/Header'
-import { Rail } from '../components/Rail'
-import { Menu } from '../components/Menu'
-import { Intro } from '../components/Intro'
+import { useEffect } from 'react'
 import { Footer } from '../components/Footer'
-import { Drawer } from '../components/Drawer'
-import { Land } from '../chapters/Land'
-import { Descent } from '../chapters/Descent'
-import { GradeChapter } from '../chapters/GradeChapter'
-import { Spotlight } from '../chapters/Spotlight'
-import { Shelf } from '../chapters/Shelf'
-import { Farm } from '../chapters/Farm'
-import { Services } from '../chapters/Services'
-import { Contact } from '../chapters/Contact'
+import { Header } from '../components/Header'
+import { SearchDialog } from '../components/SearchDialog'
+import { name, primaryNav } from '../content/site'
+import { LanguageProvider, useLang } from '../lib/i18n'
+import { SiteProvider, useSite } from '../lib/router'
+import { AboutView } from '../views/AboutView'
+import { ContactView } from '../views/ContactView'
+import { HomeView } from '../views/HomeView'
+import { KnowledgeView } from '../views/KnowledgeView'
+import { ProductsView } from '../views/ProductsView'
+import { ProjectsView } from '../views/ProjectsView'
+import { ServicesView } from '../views/ServicesView'
 
-type Restore = { chapter: ChapterId; fraction: number } | null
+const homeTitle = {
+  en: 'AGRICOOP – RAK Cooperative Agricultural',
+  ar: 'أجريكوب – جمعية رأس الخيمة التعاونية الزراعية',
+}
 
-function Story({ restore }: { restore: RefObject<Restore> }) {
-  const { lang } = useLang()
-  const motion = useMotion()
-  const first = useRef(true)
+function Shell() {
+  const { lang, tr } = useLang()
+  const { route, tick } = useSite()
 
-  useLayoutEffect(() => {
-    ScrollTrigger.refresh()
-    measureChapters()
-    const pending = restore.current
-    if (pending) {
-      restore.current = null
-      const { start, end } = chapterRange(pending.chapter)
-      scrollToY(start + pending.fraction * (end - start), { immediate: true })
-    } else if (first.current && window.location.hash.length > 1) {
-      const id = decodeURIComponent(window.location.hash.slice(1))
-      requestAnimationFrame(() => scrollToAnchor(id, { immediate: true }))
+  useEffect(() => {
+    const item = primaryNav.find((entry) => entry.id === route.view)
+    document.title =
+      !item || route.view === 'home' ? homeTitle[lang] : `${tr(item.label)} – ${tr(name.short)}`
+  }, [lang, route.view, tr])
+
+  useEffect(() => {
+    let frames = 0
+    let raf = 0
+    const go = () => {
+      frames += 1
+      if (route.focus) {
+        const target = document.getElementById(route.focus)
+        if (target) {
+          target.scrollIntoView({ block: 'start' })
+          return
+        }
+        if (frames < 12) {
+          raf = requestAnimationFrame(go)
+          return
+        }
+      }
+      window.scrollTo(0, 0)
     }
-    first.current = false
-    trackScroll()
-  }, [lang, motion, restore])
+    raf = requestAnimationFrame(go)
+    return () => cancelAnimationFrame(raf)
+  }, [route.focus, route.view, tick])
 
   return (
     <>
-      <Intro />
       <Header />
-      <Rail />
-      <Menu />
-      <main id="main" key={`${lang}-${motion ? 'motion' : 'static'}`}>
-        <Land />
-        <Descent />
-        <GradeChapter />
-        <Spotlight />
-        <Shelf />
-        <Farm />
-        <Services />
-        <Contact />
+      <main id="main">
+        {route.view === 'home' ? <HomeView /> : null}
+        {route.view === 'products' ? <ProductsView /> : null}
+        {route.view === 'services' ? <ServicesView /> : null}
+        {route.view === 'projects' ? <ProjectsView /> : null}
+        {route.view === 'knowledge' ? <KnowledgeView /> : null}
+        {route.view === 'about' ? <AboutView /> : null}
+        {route.view === 'contact' ? <ContactView /> : null}
       </main>
       <Footer />
-      <Drawer />
+      <SearchDialog />
     </>
   )
 }
 
 export function Home() {
-  const restore = useRef<Restore>(null)
-  const capture = useCallback(() => {
-    const { chapter } = getState()
-    const { start, end } = chapterRange(chapter)
-    restore.current = { chapter, fraction: end > start ? Math.min(1, Math.max(0, (window.scrollY - start) / (end - start))) : 0 }
-  }, [])
-
   return (
-    <MotionProvider>
-      <LanguageProvider page="home" onBeforeChange={capture}>
-        <SmoothScroll>
-          <Story restore={restore} />
-        </SmoothScroll>
-      </LanguageProvider>
-    </MotionProvider>
+    <LanguageProvider page="home">
+      <SiteProvider>
+        <Shell />
+      </SiteProvider>
+    </LanguageProvider>
   )
 }

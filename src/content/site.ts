@@ -33,34 +33,15 @@ export const address: Copy = {
   ar: 'E18، الدقداقة، رأس الخيمة، الإمارات العربية المتحدة',
 }
 
-export type ChapterId =
-  | 'land'
-  | 'cooperative'
-  | 'soil'
-  | 'grade'
-  | 'products'
-  | 'shelf'
-  | 'farm'
-  | 'services'
-  | 'contact'
+export type ViewId = 'home' | 'products' | 'services' | 'projects' | 'knowledge' | 'about' | 'contact'
 
-export const chapters: { id: ChapterId; label: Copy }[] = [
-  { id: 'land', label: { en: 'The land', ar: 'الأرض' } },
-  { id: 'cooperative', label: { en: 'The cooperative', ar: 'الجمعية' } },
-  { id: 'soil', label: { en: 'Into the soil', ar: 'إلى عمق التربة' } },
-  { id: 'grade', label: { en: 'Reading a grade', ar: 'قراءة الدرجة' } },
-  { id: 'products', label: { en: 'Ten packs', ar: 'عشر عبوات' } },
-  { id: 'shelf', label: { en: 'The full shelf', ar: 'الرف الكامل' } },
-  { id: 'farm', label: { en: 'The whole farm', ar: 'المزرعة كاملة' } },
-  { id: 'services', label: { en: 'Services', ar: 'الخدمات' } },
-  { id: 'contact', label: { en: 'Contact', ar: 'تواصل' } },
-]
-
-export const nav: { id: ChapterId; label: Copy }[] = [
-  { id: 'cooperative', label: { en: 'Cooperative', ar: 'الجمعية' } },
-  { id: 'soil', label: { en: 'Soil science', ar: 'علم التربة' } },
+export const primaryNav: { id: ViewId; label: Copy }[] = [
+  { id: 'home', label: { en: 'Home', ar: 'الرئيسية' } },
   { id: 'products', label: { en: 'Products', ar: 'المنتجات' } },
   { id: 'services', label: { en: 'Services', ar: 'الخدمات' } },
+  { id: 'projects', label: { en: 'Projects', ar: 'المشاريع' } },
+  { id: 'knowledge', label: { en: 'Knowledge Centre', ar: 'مركز المعرفة' } },
+  { id: 'about', label: { en: 'About Us', ar: 'من نحن' } },
   { id: 'contact', label: { en: 'Contact', ar: 'تواصل' } },
 ]
 
@@ -641,7 +622,9 @@ export const ui = {
   whatsapp: { en: 'WhatsApp', ar: 'واتساب' },
   langSwitch: { en: 'عربي', ar: 'English' },
   langLabel: { en: 'Switch to Arabic', ar: 'التبديل إلى الإنجليزية' },
-  chapters: { en: 'Chapters', ar: 'الفصول' },
+  navLabel: { en: 'Primary', ar: 'القائمة الرئيسية' },
+  search: { en: 'Search', ar: 'بحث' },
+  openSearch: { en: 'Search the site', ar: 'ابحث في الموقع' },
   illustrative: { en: 'Illustrative image', ar: 'صورة توضيحية' },
   skipIntro: { en: 'Skip intro', ar: 'تخطَّ المقدمة' },
   previous: { en: 'Previous', ar: 'السابق' },
@@ -710,10 +693,10 @@ export const privacy = {
 
 export const notFound = {
   code: '404',
-  title: { en: 'This path isn’t part of the field.', ar: 'هذا المسار ليس ضمن الحقل.' },
+  title: { en: 'This path is not on the site.', ar: 'هذا المسار غير موجود في الموقع.' },
   body: {
-    en: 'The page you asked for does not exist on this preview. Head back to the story, or reach the cooperative directly.',
-    ar: 'الصفحة المطلوبة غير موجودة في موقع المعاينة هذا. عُد إلى القصة، أو تواصل مع الجمعية مباشرة.',
+    en: 'The page you asked for does not exist on this preview. Return to the home page, or reach the cooperative directly.',
+    ar: 'الصفحة المطلوبة غير موجودة في موقع المعاينة هذا. عُد إلى الصفحة الرئيسية، أو تواصل مع الجمعية مباشرة.',
   },
-  home: { en: 'Back to the story', ar: 'العودة إلى القصة' },
+  home: { en: 'Back to the home page', ar: 'العودة إلى الصفحة الرئيسية' },
 }
