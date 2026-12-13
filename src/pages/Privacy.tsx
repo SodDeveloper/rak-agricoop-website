@@ -1,37 +1,66 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { Footer, Header, SkipLink } from '../components/Chrome'
-import { privacySections } from '../content/site'
-import { useLang } from '../context/providers'
+import { name, privacy, ui } from '../content/site'
+import { BASE } from '../content/types'
+import { LanguageProvider, useLang, withLang } from '../lib/i18n'
+import { Isolated } from '../components/Bits'
+import { Emblem, LangToggle } from '../components/Header'
+import { Footer } from '../components/Footer'
+import { ArrowIcon } from '../components/Icons'
 
-export function Privacy() {
-  const { tr } = useLang()
+export function PageHeader() {
+  const { tr, lang } = useLang()
+  return (
+    <header className="page-hdr" data-tone="light">
+      <a className="skip-link" href="#main">
+        {tr(ui.skip)}
+      </a>
+      <a className="hdr-brand" href={withLang(BASE, lang)}>
+        <Emblem />
+        <span className="hdr-word">
+          <strong>{tr(name.short)}</strong>
+          <small>{tr(name.full)}</small>
+        </span>
+      </a>
+      <LangToggle />
+    </header>
+  )
+}
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
-
+function PrivacyBody() {
+  const { tr, lang } = useLang()
   return (
     <>
-      <SkipLink />
-      <Header />
-      <main id="main" className="privacy">
-        <div className="privacy-inner">
-          <p className="draft-banner">{tr({ en: 'Draft for approval', ar: 'مسودة بانتظار الاعتماد' })}</p>
-          <p className="eyebrow">{tr({ en: 'Privacy Policy', ar: 'سياسة الخصوصية' })}</p>
-          <h1>{tr({ en: 'How this preview handles information.', ar: 'كيف تتعامل هذه المعاينة مع المعلومات.' })}</h1>
-          {privacySections.map((section) => (
-            <section key={section.title.en}>
+      <PageHeader />
+      <main id="main" className="page" data-tone="light">
+        <div className="page-head">
+          <p className="eyebrow">{tr(privacy.eyebrow)}</p>
+          <h1 className="display-l">{tr(privacy.title)}</h1>
+          <p className="page-updated">{tr(privacy.updated)}</p>
+        </div>
+        <div className="page-body">
+          {privacy.sections.map((section, index) => (
+            <section key={section.title.en} className="page-section">
+              <span className="page-num">{String(index + 1).padStart(2, '0')}</span>
               <h2>{tr(section.title)}</h2>
-              <p>{tr(section.body)}</p>
+              <p>
+                <Isolated text={tr(section.body)} />
+              </p>
             </section>
           ))}
-          <p>
-            <Link to="/">{tr({ en: 'Back to the story', ar: 'العودة إلى القصة' })}</Link>
-          </p>
         </div>
+        <a className="btn btn-solid" href={withLang(BASE, lang)}>
+          <ArrowIcon className="is-back" />
+          <span>{tr(privacy.back)}</span>
+        </a>
       </main>
-      <Footer />
+      <Footer home={false} />
     </>
+  )
+}
+
+export function Privacy() {
+  return (
+    <LanguageProvider page="privacy">
+      <PrivacyBody />
+    </LanguageProvider>
   )
 }

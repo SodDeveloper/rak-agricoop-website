@@ -1,0 +1,145 @@
+/* Static mode: reduced motion or ?static=1. Every pinned scene becomes plain, readable flow. */
+
+.is-static body::after {
+  animation: none;
+}
+
+.is-static .land-stage {
+  height: auto;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.is-static .land-window {
+  position: relative;
+  order: -1;
+  height: var(--app-h);
+  min-height: 560px;
+}
+
+.is-static .coop-layer {
+  position: relative;
+  inset: auto;
+}
+
+.is-static .coop-grid {
+  height: auto;
+  padding-block: clamp(5rem, 10vw, 8rem) clamp(2rem, 4vw, 3rem);
+}
+
+.is-static .coop-arch-slot {
+  width: min(100%, 30vw, 440px);
+}
+
+.is-static .descent-stage {
+  height: auto;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  padding: clamp(5rem, 10vw, 8rem) var(--gutter) 0;
+  background:
+    linear-gradient(180deg, #3d2819 0%, #4c301e 30%, #6b4d34 60%, #2b2018 100%);
+}
+
+.is-static .descent-world,
+.is-static .descent-particles,
+.is-static .descent-hud,
+.is-static .descent-samples {
+  display: none;
+}
+
+.is-static .descent-intro {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: 46rem;
+  color: var(--on-dark);
+  margin-bottom: 2rem;
+}
+
+.is-static .descent-title .accent {
+  color: #f1b3a2;
+}
+
+.is-static .descent-lead {
+  color: var(--on-dark-2);
+}
+
+.is-static .descent-beats {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: var(--max);
+  transform: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+}
+
+.is-static .beat {
+  grid-area: auto;
+}
+
+.is-static .descent-harvest {
+  position: relative;
+  inset: auto;
+  visibility: visible;
+  min-height: var(--app-h);
+  margin-inline: calc(var(--gutter) * -1);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.is-static .farm-stage {
+  height: auto;
+  padding-block: clamp(5rem, 10vw, 8rem) 4rem;
+}
+
+.is-static .farm-track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  padding-bottom: 1rem;
+}
+
+.is-static .farm-card,
+.is-static .farm-group {
+  scroll-snap-align: start;
+}
+
+.is-static .farm-img img {
+  scale: 1;
+}
+
+.is-static .farm-progress {
+  display: none;
+}
+
+.is-static .land-cue svg,
+.is-static .marker-pulse,
+.is-static .svc-rings span {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .is-static .coop-arch-slot {
+    width: min(64vw, 300px);
+  }
+  .is-static .descent-harvest .harvest-copy {
+    position: relative;
+    inset: auto;
+    padding: 5rem var(--gutter) 50vw;
+  }
+}

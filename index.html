@@ -1,44 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
+    <title>AGRICOOP – RAK Cooperative Agricultural</title>
     <meta
       name="description"
-      content="AGRICOOP – RAK Cooperative Agricultural. Fertilisers, biostimulants, seeds, feed and technical advice from Al Digdaga, Ras Al Khaimah."
+      content="AGRICOOP, the Ras Al Khaimah Cooperative Agricultural Society: fertilisers, biostimulants, seeds, feed and technical advice from Al Digdaga, told as a scroll from the land into the soil."
     />
     <meta property="og:title" content="AGRICOOP – RAK Cooperative Agricultural" />
     <meta
       property="og:description"
-      content="A scroll-told introduction to the Ras Al Khaimah cooperative: soil, nutrition, and the packs on the shelf."
+      content="From the palm groves of Ras Al Khaimah into the soil: the cooperative, the science of a fertiliser grade, and ten real packs from the shelf."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://soddeveloper.github.io/rak-agricoop-website/media/hero-palms.webp" />
-    <meta name="theme-color" content="#070F0A" />
-    <title>AGRICOOP – RAK Cooperative Agricultural</title>
-    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <meta property="og:image" content="https://soddeveloper.github.io/rak-agricoop-website/og-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B1F14" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <link rel="preload" as="image" href="%BASE_URL%media/hero-palms.webp" />
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="%BASE_URL%media/scenes/hero-palms-sm.webp 720w, %BASE_URL%media/scenes/hero-palms.webp 1280w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="%BASE_URL%media/scenes/hero-palm-sm.webp 720w, %BASE_URL%media/scenes/hero-palm.webp 1280w"
+      imagesizes="100vw"
+    />
+    <link rel="preload" as="image" href="%BASE_URL%brand/emblem-light-320.webp" />
     <script>
-      (function () {
+      ;(function () {
+        var root = document.documentElement
         var q = new URLSearchParams(location.search)
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (q.has('static') || reduce) document.documentElement.classList.add('is-static')
+        root.classList.add(q.has('static') || reduce ? 'is-static' : 'is-motion')
         var lang = q.get('lang')
         if (lang !== 'ar' && lang !== 'en') {
-          try { lang = localStorage.getItem('agricoop-lang') } catch (e) { lang = null }
+          try {
+            lang = localStorage.getItem('agricoop-lang')
+          } catch (e) {
+            lang = null
+          }
         }
         if (lang === 'ar') {
-          document.documentElement.lang = 'ar'
-          document.documentElement.dir = 'rtl'
+          root.lang = 'ar'
+          root.dir = 'rtl'
           document.title = 'أجريكوب – جمعية رأس الخيمة التعاونية الزراعية'
         }
+        if (!q.has('static') && !reduce && q.get('intro') !== '0' && !location.hash) root.classList.add('is-intro')
       })()
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif">
+        AGRICOOP – RAK Cooperative Agricultural. E18, Al Digdaga, Ras Al Khaimah, UAE. Phone +971 7 246 2828.
+        WhatsApp +971 54 307 7936. Email info@rakagriculture.com.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
