@@ -1,16 +1,18 @@
 import { notFound, ui, WHATSAPP } from '../content/site'
 import { BASE } from '../content/types'
-import { LanguageProvider, useLang, withLang } from '../lib/i18n'
 import { Footer } from '../components/Footer'
+import { Header } from '../components/Header'
+import { SearchDialog } from '../components/SearchDialog'
 import { ArrowIcon, WhatsAppIcon } from '../components/Icons'
-import { PageHeader } from './Privacy'
+import { LanguageProvider, useLang, withLang } from '../lib/i18n'
+import { SiteProvider } from '../lib/router'
 
 function NotFoundBody() {
   const { tr, lang } = useLang()
   return (
     <>
-      <PageHeader />
-      <main id="main" className="page is-404" data-tone="light">
+      <Header />
+      <main id="main" className="page is-404">
         <p className="nf-code" aria-hidden="true">
           {notFound.code}
         </p>
@@ -27,7 +29,8 @@ function NotFoundBody() {
           </a>
         </div>
       </main>
-      <Footer home={false} />
+      <Footer />
+      <SearchDialog />
     </>
   )
 }
@@ -35,7 +38,9 @@ function NotFoundBody() {
 export function NotFound() {
   return (
     <LanguageProvider page="notFound">
-      <NotFoundBody />
+      <SiteProvider embedded>
+        <NotFoundBody />
+      </SiteProvider>
     </LanguageProvider>
   )
 }

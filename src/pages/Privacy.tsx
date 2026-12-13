@@ -1,36 +1,19 @@
-import { name, privacy, ui } from '../content/site'
+import { privacy } from '../content/site'
 import { BASE } from '../content/types'
-import { LanguageProvider, useLang, withLang } from '../lib/i18n'
 import { Isolated } from '../components/Bits'
-import { Emblem, LangToggle } from '../components/Header'
 import { Footer } from '../components/Footer'
+import { Header } from '../components/Header'
+import { SearchDialog } from '../components/SearchDialog'
 import { ArrowIcon } from '../components/Icons'
-
-export function PageHeader() {
-  const { tr, lang } = useLang()
-  return (
-    <header className="page-hdr" data-tone="light">
-      <a className="skip-link" href="#main">
-        {tr(ui.skip)}
-      </a>
-      <a className="hdr-brand" href={withLang(BASE, lang)}>
-        <Emblem />
-        <span className="hdr-word">
-          <strong>{tr(name.short)}</strong>
-          <small>{tr(name.full)}</small>
-        </span>
-      </a>
-      <LangToggle />
-    </header>
-  )
-}
+import { LanguageProvider, useLang, withLang } from '../lib/i18n'
+import { SiteProvider } from '../lib/router'
 
 function PrivacyBody() {
   const { tr, lang } = useLang()
   return (
     <>
-      <PageHeader />
-      <main id="main" className="page" data-tone="light">
+      <Header />
+      <main id="main" className="page">
         <div className="page-head">
           <p className="eyebrow">{tr(privacy.eyebrow)}</p>
           <h1 className="display-l">{tr(privacy.title)}</h1>
@@ -52,7 +35,8 @@ function PrivacyBody() {
           <span>{tr(privacy.back)}</span>
         </a>
       </main>
-      <Footer home={false} />
+      <Footer />
+      <SearchDialog />
     </>
   )
 }
@@ -60,7 +44,9 @@ function PrivacyBody() {
 export function Privacy() {
   return (
     <LanguageProvider page="privacy">
-      <PrivacyBody />
+      <SiteProvider embedded>
+        <PrivacyBody />
+      </SiteProvider>
     </LanguageProvider>
   )
 }

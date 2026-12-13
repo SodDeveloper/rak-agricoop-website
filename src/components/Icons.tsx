@@ -30,6 +30,13 @@ export const ArrowDownIcon = (p: IconProps) => (
   </svg>
 )
 
+export const SearchIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16.5 20 20.5" />
+  </svg>
+)
+
 export const CloseIcon = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M6 6l12 12M18 6L6 18" />

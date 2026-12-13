@@ -3,6 +3,35 @@ import { WHATSAPP } from './site'
 
 export type GroupId = 'own' | 'npk' | 'palm' | 'bio' | 'liquid'
 
+export type CatalogId =
+  | 'fertilizers'
+  | 'pesticides'
+  | 'seeds'
+  | 'feeds'
+  | 'soil'
+  | 'irrigation'
+  | 'equipment'
+
+/** Where each photographed pack actually belongs. Ranges without a pack stay empty rather than inventing products. */
+export const productCatalog = {
+  'agri-20': 'fertilizers',
+  'agri-12': 'fertilizers',
+  'agri-13': 'fertilizers',
+  optimal: 'fertilizers',
+  farmer: 'fertilizers',
+  palm: 'fertilizers',
+  'sapro-1': 'soil',
+  'sapro-5': 'soil',
+  'sapro-20': 'soil',
+  alpha: 'fertilizers',
+} as const satisfies Record<string, CatalogId>
+
+export function catalogFor(id: string): CatalogId {
+  const value = productCatalog[id as keyof typeof productCatalog]
+  if (!value) throw new Error(`Missing catalog for ${id}`)
+  return value
+}
+
 export type BadgeId =
   | 'made-uae'
   | 'made-eu'
@@ -383,6 +412,13 @@ export const products: Product[] = [
 ]
 
 export const productById = (id: string) => products.find((item) => item.id === id)
+
+products.forEach((product) => catalogFor(product.id))
+
+export function productsFor(catalog: CatalogId | 'all') {
+  if (catalog === 'all') return products
+  return products.filter((product) => catalogFor(product.id) === catalog)
+}
 
 export const shelfFilters: { id: 'all' | GroupId; label: Copy }[] = [
   { id: 'all', label: { en: 'All ten', ar: 'العشر كلها' } },

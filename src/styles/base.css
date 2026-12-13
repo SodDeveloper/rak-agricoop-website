@@ -7,7 +7,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--forest);
+  background: var(--ivory);
   color-scheme: light;
 }
 
@@ -55,7 +55,7 @@ body::after {
   inset: -100px;
   z-index: 300;
   pointer-events: none;
-  background: url('/media/grain.png') repeat;
+  background: var(--grain) repeat;
   opacity: 0.075;
   mix-blend-mode: overlay;
 }
