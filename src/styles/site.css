@@ -867,10 +867,10 @@
   font-size: 1.2rem;
 }
 
-.tone-n strong { color: var(--ink-n); }
-.tone-p strong { color: var(--ink-p); }
-.tone-k strong { color: var(--ink-k); }
-.tone-te strong { color: var(--ink-te); }
+.grade-table .tone-n strong { color: var(--ink-n); }
+.grade-table .tone-p strong { color: var(--ink-p); }
+.grade-table .tone-k strong { color: var(--ink-k); }
+.grade-table .tone-te strong { color: var(--ink-te); }
 
 .video-slot {
   min-height: 210px;
