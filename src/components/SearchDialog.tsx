@@ -30,7 +30,7 @@ export function SearchDialog() {
   if (!searchOpen) return null
 
   return (
-    <div className="search-layer">
+    <div className="search-layer" data-lenis-prevent>
       <button type="button" className="search-scrim" aria-label={tr(searchUi.close)} onClick={() => setSearchOpen(false)} />
       <div className="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
         <div className="search-dialog-bar">

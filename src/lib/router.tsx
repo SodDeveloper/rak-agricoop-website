@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { primaryNav, type ViewId } from '../content/site'
 import { BASE, type Lang } from '../content/types'
 import { useLang, withLang } from './i18n'
+import { setScrollLock } from './scroll'
 
 export type AppRoute = { view: ViewId; focus?: string }
 
@@ -56,8 +57,8 @@ export function SiteProvider({ embedded = false, children }: { embedded?: boolea
   }, [])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('is-locked', searchOpen || menuOpen)
-    return () => document.documentElement.classList.remove('is-locked')
+    setScrollLock('overlay', searchOpen || menuOpen)
+    return () => setScrollLock('overlay', false)
   }, [searchOpen, menuOpen])
 
   const value = useMemo<SiteValue>(() => {

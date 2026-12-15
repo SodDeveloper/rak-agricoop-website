@@ -3,7 +3,7 @@
 }
 
 [id] {
-  scroll-margin-top: calc(var(--header-h) + 14px);
+  scroll-margin-top: calc(var(--hdr-h, var(--header-h)) + 14px);
 }
 
 .lockup {
