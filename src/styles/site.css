@@ -1157,7 +1157,8 @@
 }
 
 .empty-note,
-.catalogue-note {
+.catalogue-note,
+.result-count {
   width: min(var(--max), calc(100% - var(--gutter) * 2));
   margin: 0.6rem auto 0;
 }
