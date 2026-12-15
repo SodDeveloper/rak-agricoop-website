@@ -8,7 +8,7 @@ The preview is a static site for client review. Every page carries `noindex, nof
 
 ## The site
 
-Every page uses a light surface: white, ivory, pale sage or warm sand. The header carries the official cooperative mark with the AGRICOOP wordmark directly beneath it. The same lockup is in the home hero, the footer and the privacy page.
+Every page uses a light surface: white, ivory, pale sage or warm sand. The header carries the official cooperative mark with the AGRICOOP wordmark directly beneath it, on every page. The footer repeats the lockup; the home hero does not, so the logo appears once at the top of the screen.
 
 | Section | What it holds |
 | --- | --- |
@@ -22,19 +22,22 @@ Every page uses a light surface: white, ivory, pale sage or warm sand. The heade
 
 Search in the header looks through products, services, projects and the knowledge centre in English and Arabic, then opens the matching section.
 
-Scrolling animates the home page: the hero folds into the history arch, and each chapter of the product story pins while it plays. The other sections reveal their content as it scrolls in, and the Products grid re-flows when a tab or search changes it.
+A visit that lands on the home page opens with a short intro: a ring draws around the cooperative mark, the name rises, and the curtain opens onto the grove. Links into a section (`#products`, `#home/history` and so on) skip it.
+
+The home hero fills the screen with the grove and a giant AGRICOOP behind the tall palm. Scrolling folds it into the history arch, and each chapter of the product story pins while it plays. The other sections reveal their content as it scrolls in, and the Products grid re-flows when a tab or search changes it.
 
 URL switches:
 
 - `?lang=ar` opens the Arabic page (`lang="ar"`, `dir="rtl"`).
-- `?static=1` turns off scroll animation. The same static layout is used automatically when the system asks for reduced motion.
+- `?static=1` turns off the intro and scroll animation. The same static layout is used automatically when the system asks for reduced motion.
+- `?intro=0` skips the opening intro but keeps the scroll animation.
 - `#products`, `#services`, `#projects`, `#knowledge`, `#about` and `#contact` open those sections. A second part, such as `#products/agri-20`, scrolls to that item.
 
 ## Architecture
 
 - **Build:** Vite multi-page build with three HTML entries: `index.html`, `privacy/index.html` and `404.html`. A small plugin in `vite.config.ts` writes `dist/.nojekyll` and fails the build if any of the three pages is missing.
 - **UI:** React 19 and TypeScript. Sections live in `src/views/`, and the home page's scroll chapters in `src/chapters/` with their styles in `src/styles/scenes.css`. Design tokens (colour, type scale, spacing) live in `src/styles/tokens.css`.
-- **Motion:** GSAP ScrollTrigger, SplitText, DrawSVG and Flip. Lenis smooths the wheel on fine-pointer devices only, so touch scrolling stays native. `useScene` in `src/lib/motion.tsx` builds a chapter's timelines only when motion is on, and `src/lib/reveal.ts` holds the reveals shared by every section. An inline script in each HTML entry sets `is-motion` or `is-static` on `<html>` before first paint, so the static layout never flashes the animated one.
+- **Motion:** GSAP ScrollTrigger, SplitText, DrawSVG and Flip. Lenis smooths the wheel on fine-pointer devices only, so touch scrolling stays native. `useScene` in `src/lib/motion.tsx` builds a chapter's timelines only when motion is on, and `src/lib/reveal.ts` holds the reveals shared by every section. An inline script in each HTML entry sets `is-motion` or `is-static` on `<html>` before first paint, so the static layout never flashes the animated one. On the home landing it also sets `is-intro`, which `src/components/Intro.tsx` clears when the curtain opens; `src/lib/intro.ts` tells the hero when to start its entrance.
 - **Pinned scenes:** these pin below the header, whose rendered height is published as `--hdr-h`, and size themselves to the first viewport height (`--app-h`), so mobile toolbars appearing and disappearing do not resize them mid-scroll.
 - **Content:** shared copy is in `src/content/site.ts` as `{ en, ar }` pairs. The newer sections are in `src/content/ia.ts`. Product data is in `src/content/products.ts`.
 - **Arabic and RTL:** Arabic sets `dir="rtl"` on `<html>`. Layout uses logical CSS properties. Phone numbers and email addresses are isolated in `<bdi dir="ltr">` so they never reorder.
@@ -89,6 +92,6 @@ The form builds a WhatsApp message from what the visitor typed and opens WhatsAp
 ## Checking a build
 
 1. Run `npm run build`. It must finish without TypeScript or Vite errors.
-2. Run `npm run preview` and open `/rak-agricoop-website/`, `/rak-agricoop-website/?lang=ar`, `/rak-agricoop-website/?static=1` and `/rak-agricoop-website/#products`.
+2. Run `npm run preview` and open `/rak-agricoop-website/`, `/rak-agricoop-website/?lang=ar`, `/rak-agricoop-website/?static=1` and `/rak-agricoop-website/#products`. The first two open with the intro; the last two go straight to the page.
 3. Confirm that `/rak-agricoop-website/privacy/` returns HTTP 200 and that an unknown path shows the 404 page.
 4. Check phone widths from 360px up in both languages. Nothing should scroll sideways.
