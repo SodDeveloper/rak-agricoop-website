@@ -8,7 +8,7 @@ The preview is a static site for client review. Every page carries `noindex, nof
 
 ## The site
 
-Every page uses a light surface: white, ivory, pale sage or warm sand. The header carries the official cooperative mark with the AGRICOOP wordmark directly beneath it. The same lockup is in the home hero, the footer and the privacy page.
+Every page uses a light surface: white, ivory, pale sage or warm sand. The header carries the official cooperative mark with the AGRICOOP wordmark directly beneath it, on every page. The footer repeats the lockup; the home hero does not, so the logo appears once at the top of the screen.
 
 | Section | What it holds |
 | --- | --- |

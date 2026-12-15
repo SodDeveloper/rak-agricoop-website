@@ -26,11 +26,6 @@
   width: 92%;
 }
 
-.lockup-hero {
-  width: min(142px, 40vw);
-  gap: 6px;
-}
-
 .hero-copy .display-l {
   font-size: clamp(2.35rem, 4.5vw, 4.7rem);
 }

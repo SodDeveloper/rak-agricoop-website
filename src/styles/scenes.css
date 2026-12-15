@@ -140,10 +140,6 @@
     gap: clamp(0.5rem, 1.3vh, 0.9rem);
   }
 
-  .is-motion .hero-copy .lockup-hero {
-    width: min(142px, 14vh);
-  }
-
   .is-motion .hero-copy .display-l {
     font-size: clamp(2.35rem, min(4.5vw, 7.6vh), 4.7rem);
   }

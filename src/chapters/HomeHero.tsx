@@ -1,7 +1,6 @@
 import { useRef, type MouseEvent } from 'react'
 import { Illus, SceneImage } from '../components/Bits'
 import { ArrowDownIcon } from '../components/Icons'
-import { BrandLockup } from '../components/Lockup'
 import { home } from '../content/ia'
 import { cooperative, hero, name, type ViewId } from '../content/site'
 import { gsap, SplitText } from '../lib/gsap'
@@ -143,9 +142,6 @@ export function HomeHero() {
 
         <div className="hero">
           <div className="hero-copy">
-            <span className="hero-reveal">
-              <BrandLockup variant="hero" />
-            </span>
             <p className="eyebrow hero-reveal">{tr(hero.eyebrow)}</p>
             <h1 className="display-l" id="hero-title">
               <span className="line">{tr(hero.lineA)}</span>
