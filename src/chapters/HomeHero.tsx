@@ -5,7 +5,8 @@ import { home } from '../content/ia'
 import { cooperative, hero, name, type ViewId } from '../content/site'
 import { gsap, SplitText } from '../lib/gsap'
 import { useLang } from '../lib/i18n'
-import { HERO_PIN } from '../lib/media'
+import { whenIntroDone } from '../lib/intro'
+import { MOBILE } from '../lib/media'
 import { useScene } from '../lib/motion'
 import { revealFades, revealTitle } from '../lib/reveal'
 import { pathFor, useSite } from '../lib/router'
@@ -13,11 +14,15 @@ import { headerHeight, registerAnchor } from '../lib/scroll'
 
 /** Where the tall palm stands across the photograph; the arch settles on it. */
 const PALM_X = 0.64
+const PHOTO = { w: 1280, h: 720 }
+
+/** The history beside the arch needs this much screen; phones stack it under the arch, so they need more. */
+const canPin = () => window.innerHeight >= (window.matchMedia(MOBILE).matches ? 740 : 600)
 
 /**
- * The hero and the cooperative's history share one stage. On roomy screens the stage pins under the
- * header while the framed grove folds into an arch and the history rises beside it; elsewhere the two
- * stack as ordinary bands.
+ * The hero fills the screen under the header: the grove, the giant name behind the tall palm and the copy on a
+ * light haze. Where the screen is tall enough the stage pins while the window folds into an arch and the
+ * cooperative's history rises beside it; elsewhere the two stack as ordinary bands.
  */
 export function HomeHero() {
   const { tr, lang } = useLang()
@@ -34,47 +39,72 @@ export function HomeHero() {
     root,
     (el, mm) => {
       const stage = el.querySelector<HTMLElement>('.hero-stage')!
+      const win = el.querySelector<HTMLElement>('.hero-window')!
       const media = el.querySelector<HTMLElement>('.hero-media')!
+      const photo = el.querySelector<HTMLElement>('.hero-photo')!
+      const giant = el.querySelector<HTMLElement>('.hero-giant')!
+      const copy = el.querySelector<HTMLElement>('.hero-copy')!
+      const hist = el.querySelector<HTMLElement>('.hist-copy')!
 
-      const titleSplit = SplitText.create(el.querySelectorAll('.hero-copy h1 .line'), {
+      const titleSplit = SplitText.create(el.querySelectorAll('.hero-title .line'), {
         type: 'words',
         mask: 'words',
         wordsClass: 'w',
       })
 
-      gsap
-        .timeline({ defaults: { ease: 'soft' } })
-        .from(el.querySelectorAll('.hero-media img'), { scale: 1.14, duration: 2.4, ease: 'expo.out' }, 0)
-        .from(el.querySelectorAll('.hero-giant .g'), { yPercent: 105, duration: 1.5, stagger: 0.05 }, 0.15)
-        .from(titleSplit.words, { yPercent: 118, duration: 1.2, stagger: 0.05 }, 0.3)
-        .from(el.querySelectorAll('.hero-reveal'), { autoAlpha: 0, y: 24, duration: 1, stagger: 0.08 }, 0.55)
+      const enter = gsap
+        .timeline({ paused: true, defaults: { ease: 'soft' } })
+        .fromTo(media.querySelectorAll('img'), { scale: 1.14 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, 0)
+        .fromTo(giant.querySelectorAll('.g'), { yPercent: 105 }, { yPercent: 0, duration: 1.5, stagger: 0.05 }, 0.15)
+        .fromTo(titleSplit.words, { yPercent: 118 }, { yPercent: 0, duration: 1.2, stagger: 0.05 }, 0.45)
+        .fromTo(
+          el.querySelectorAll('.hero-reveal'),
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 },
+          0.8,
+        )
+      const stopWaiting = whenIntroDone(() => enter.play())
 
-      mm.add(HERO_PIN, () => {
-        const win = el.querySelector<HTMLElement>('.hero-window')!
-        const frame = el.querySelector<HTMLElement>('.hero-frame-slot')!
-        const arch = el.querySelector<HTMLElement>('.hist-arch-slot')!
-        const histSplit = SplitText.create(el.querySelector('.hist-copy h2'), {
-          type: 'words',
-          mask: 'words',
-          wordsClass: 'w',
-        })
-
-        const inset = (node: HTMLElement, top: number, bottom: number) => {
-          const r = node.getBoundingClientRect()
-          const w = win.getBoundingClientRect()
-          return `inset(${r.top - w.top}px ${w.right - r.right}px ${w.bottom - r.bottom}px ${r.left - w.left}px round ${top}px ${top}px ${bottom}px ${bottom}px)`
+      // Keyed on orientation rather than height so a phone's toolbar sliding away never rebuilds the stage.
+      mm.add({ portrait: '(orientation: portrait)', landscape: '(orientation: landscape)' }, () => {
+        if (!canPin()) {
+          revealTitle(hist.querySelector('h2')!, hist)
+          revealFades(hist.querySelectorAll('.hist-fade'), hist)
+          gsap
+            .timeline({
+              defaults: { ease: 'none' },
+              scrollTrigger: { trigger: win, start: () => `top ${headerHeight()}px`, end: 'bottom top', scrub: 0.6 },
+            })
+            .to(giant, { yPercent: -30, autoAlpha: 0.35 }, 0)
+            .to(copy, { yPercent: -12 }, 0)
+            .to(media, { scale: 1.06 }, 0)
+          return
         }
-        const radius = () => parseFloat(getComputedStyle(frame).borderTopLeftRadius) || 0
-        const frameInset = () => inset(frame, radius(), radius())
-        const archInset = () => inset(arch, arch.offsetWidth / 2, 0)
-        // The grove is sized to cover the arch; at rest it is scaled down to fill the frame exactly.
-        const fill = () => frame.offsetWidth / media.offsetWidth
-        // The photograph is never mirrored, so the shift is physical in both directions.
-        const palm = () => (0.5 - PALM_X) * media.offsetWidth
+
+        el.classList.add('is-pinned')
+        const slot = el.querySelector<HTMLElement>('.hist-arch-slot')!
+        const caption = el.querySelector<HTMLElement>('.hist-arch-caption')!
+        const histSplit = SplitText.create(hist.querySelector('h2'), { type: 'words', mask: 'words', wordsClass: 'w' })
+
+        const archInset = () => {
+          const s = slot.getBoundingClientRect()
+          const w = win.getBoundingClientRect()
+          const r = s.width / 2
+          return `inset(${s.top - w.top}px ${w.right - s.right}px ${w.bottom - s.bottom}px ${s.left - w.left}px round ${r}px ${r}px 0px 0px)`
+        }
+        // The photograph is never mirrored, so the shift that stands the palm in the arch is physical in both directions.
+        const palmShift = () => {
+          const w = win.getBoundingClientRect()
+          const s = slot.getBoundingClientRect()
+          const scale = Math.max(w.width / PHOTO.w, w.height / PHOTO.h)
+          const focus = (parseFloat(getComputedStyle(photo).objectPosition) || 50) / 100
+          const palm = (w.width - PHOTO.w * scale) * focus + PHOTO.w * scale * PALM_X
+          return s.left - w.left + s.width / 2 - palm
+        }
 
         gsap.set(histSplit.words, { yPercent: 118 })
-        gsap.set(el.querySelectorAll('.hist-fade'), { autoAlpha: 0, y: 28 })
-        gsap.set(el.querySelector('.hist-arch-caption'), { autoAlpha: 0 })
+        gsap.set(hist.querySelectorAll('.hist-fade'), { autoAlpha: 0, y: 28 })
+        gsap.set(caption, { autoAlpha: 0 })
 
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
@@ -88,37 +118,47 @@ export function HomeHero() {
             invalidateOnRefresh: true,
           },
         })
-        tl.to(el.querySelector('.hero-copy'), { yPercent: -16, autoAlpha: 0, duration: 0.28, ease: 'power1.in' }, 0)
-          .to(el.querySelector('.hero-cue'), { autoAlpha: 0, duration: 0.1 }, 0)
-          .to(el.querySelector('.hero-giant'), { yPercent: -34, duration: 0.42 }, 0)
-          .fromTo(media, { scale: fill, x: 0 }, { scale: () => fill() * 1.08, duration: 0.3 }, 0)
-          .to(frame, { autoAlpha: 0, duration: 0.08 }, 0.26)
-          .to(el.querySelector('.hero-giant'), { autoAlpha: 0, duration: 0.14 }, 0.3)
-          .fromTo(win, { clipPath: frameInset }, { clipPath: archInset, duration: 0.46, ease: 'power2.inOut' }, 0.3)
-          .to(media, { scale: 1, x: palm, duration: 0.46, ease: 'power2.inOut' }, 0.3)
-          .fromTo(stage, { backgroundColor: 'rgba(255, 255, 255, 0)' }, { backgroundColor: 'rgba(255, 255, 255, 1)', duration: 0.4 }, 0.3)
+        tl.to(copy, { yPercent: -16, autoAlpha: 0, duration: 0.28, ease: 'power1.in' }, 0)
+          .to(el.querySelector('.hero-foot'), { autoAlpha: 0, duration: 0.1 }, 0)
+          .to(giant, { yPercent: -34, duration: 0.42 }, 0)
+          .to(media, { scale: 1.1, duration: 0.3 }, 0)
+          .to(giant, { autoAlpha: 0, duration: 0.14 }, 0.3)
+          .fromTo(
+            win,
+            { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)' },
+            { clipPath: archInset, duration: 0.46, ease: 'power2.inOut' },
+            0.3,
+          )
+          .to(media, { scale: 1, x: palmShift, duration: 0.46, ease: 'power2.inOut' }, 0.3)
+          .to(el.querySelector('.hero-lower'), { autoAlpha: 0, duration: 0.3 }, 0.2)
           .to(histSplit.words, { yPercent: 0, duration: 0.3, stagger: 0.012, ease: 'power3.out' }, 0.56)
-          .to(el.querySelectorAll('.hist-fade'), { autoAlpha: 1, y: 0, duration: 0.24, stagger: 0.05, ease: 'power2.out' }, 0.64)
-          .to(el.querySelector('.hist-arch-caption'), { autoAlpha: 1, duration: 0.12 }, 0.74)
+          .to(
+            hist.querySelectorAll('.hist-fade'),
+            { autoAlpha: 1, y: 0, duration: 0.24, stagger: 0.05, ease: 'power2.out' },
+            0.64,
+          )
+          .to(caption, { autoAlpha: 1, duration: 0.12 }, 0.74)
           .to({}, { duration: 0.12 })
 
         const st = tl.scrollTrigger!
-        return registerAnchor('history', () => st.start + (st.end - st.start) * 0.9)
+        const dropAnchor = registerAnchor('history', () => st.start + (st.end - st.start) * 0.9)
+        return () => {
+          dropAnchor()
+          histSplit.revert()
+          el.classList.remove('is-pinned')
+        }
       })
 
-      mm.add(`not all and ${HERO_PIN}`, () => {
-        const head = el.querySelector<HTMLElement>('.hist-copy')!
-        revealTitle(head.querySelector('h2')!, head)
-        revealFades(Array.from(head.querySelectorAll('.hist-fade')), head)
-      })
-
-      return () => titleSplit.revert()
+      return () => {
+        stopWaiting()
+        titleSplit.revert()
+      }
     },
     [lang],
   )
 
-  const giant = name.short[lang]
-  const letters = lang === 'ar' ? [giant] : giant.split('')
+  const word = name.short[lang]
+  const letters = lang === 'ar' ? [word] : word.split('')
 
   return (
     <section className="hero-scene" ref={root} data-scene aria-labelledby="hero-title">
@@ -132,72 +172,66 @@ export function HomeHero() {
             </header>
             <div className="hist-arch" aria-hidden="true">
               <div className="hist-arch-slot">
-                <p className="hist-arch-caption">
-                  <Illus />
-                </p>
+                <SceneImage name="hero-palms" alt="" width={PHOTO.w} height={PHOTO.h} />
+              </div>
+              <p className="hist-arch-caption">
+                <Illus />
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-window">
+          <div className="hero-media">
+            <SceneImage
+              name="hero-palms"
+              alt={tr(hero.alt)}
+              width={PHOTO.w}
+              height={PHOTO.h}
+              eager
+              className="hero-photo"
+            />
+            <p className="hero-giant" aria-hidden="true">
+              {letters.map((letter, index) => (
+                <span className="g-mask" key={index}>
+                  <span className="g">{letter}</span>
+                </span>
+              ))}
+            </p>
+            <SceneImage name="hero-palm" alt="" width={PHOTO.w} height={PHOTO.h} eager className="hero-palm" />
+          </div>
+          <div className="hero-lower">
+            <div className="hero-copy">
+              <div className="hero-head">
+                <p className="eyebrow hero-reveal">{tr(hero.eyebrow)}</p>
+                <h1 className="hero-title" id="hero-title">
+                  <span className="line">{tr(hero.lineA)}</span>
+                  <span className="line accent">{tr(hero.lineB)}</span>
+                </h1>
+              </div>
+              <div className="hero-side">
+                <p className="hero-lead hero-reveal">{tr(hero.lead)}</p>
+                <div className="hero-actions hero-reveal">
+                  <a className="btn btn-solid" href={href('products')} onClick={(event) => go(event, 'products')}>
+                    {tr({ en: 'Browse products', ar: 'تصفح المنتجات' })}
+                  </a>
+                  <a className="btn btn-ghost" href={href('about')} onClick={(event) => go(event, 'about')}>
+                    {tr({ en: 'About the cooperative', ar: 'عن الجمعية' })}
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div className="hero">
-          <div className="hero-copy">
-            <p className="eyebrow hero-reveal">{tr(hero.eyebrow)}</p>
-            <h1 className="display-l" id="hero-title">
-              <span className="line">{tr(hero.lineA)}</span>
-              <span className="line accent">{tr(hero.lineB)}</span>
-            </h1>
-            <p className="lede hero-reveal">{tr(hero.lead)}</p>
-            <p className="hero-side hero-reveal">{tr(hero.side)}</p>
-            <div className="hero-actions hero-reveal">
-              <a className="btn btn-solid" href={href('products')} onClick={(event) => go(event, 'products')}>
-                {tr({ en: 'Browse products', ar: 'تصفح المنتجات' })}
-              </a>
-              <a className="btn btn-ghost" href={href('about')} onClick={(event) => go(event, 'about')}>
-                {tr({ en: 'About the cooperative', ar: 'عن الجمعية' })}
-              </a>
-            </div>
-          </div>
-
-          <figure className="hero-frame hero-window">
-            <div className="hero-media">
-              <SceneImage
-                name="hero-palms"
-                alt={tr(hero.alt)}
-                width={1280}
-                height={720}
-                eager
-                className="hero-photo"
-                sizes="(max-width: 980px) 100vw, 72vw"
-              />
-              <p className="hero-giant" aria-hidden="true">
-                {letters.map((letter, index) => (
-                  <span className="g-mask" key={index}>
-                    <span className="g">{letter}</span>
-                  </span>
-                ))}
+            <div className="hero-foot">
+              <p className="hero-cue hero-reveal" aria-hidden="true">
+                <ArrowDownIcon size={16} />
+                <span>{tr(hero.cue)}</span>
               </p>
-              <SceneImage
-                name="hero-palm"
-                alt=""
-                width={1280}
-                height={720}
-                eager
-                className="hero-palm"
-                sizes="(max-width: 980px) 100vw, 72vw"
-              />
+              <p className="hero-note hero-reveal">{tr(hero.side)}</p>
+              <Illus className="hero-reveal" />
             </div>
-            <Illus className="hero-illus" />
-          </figure>
-          <div className="hero-frame-slot" aria-hidden="true">
-            <Illus className="hero-illus" />
           </div>
         </div>
-
-        <p className="hero-cue hero-reveal" aria-hidden="true">
-          <ArrowDownIcon size={16} />
-          <span>{tr(hero.cue)}</span>
-        </p>
       </div>
     </section>
   )
