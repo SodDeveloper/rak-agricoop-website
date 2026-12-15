@@ -86,7 +86,7 @@ export function Header() {
       </div>
 
       {menuOpen ? (
-        <div className="menu-panel" id="site-menu">
+        <div className="menu-panel" id="site-menu" data-lenis-prevent>
           <nav aria-label={tr(ui.navLabel)}>
             <ul>
               {primaryNav.map((item) => (

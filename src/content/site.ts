@@ -59,7 +59,7 @@ export const hero = {
   },
   ctaPrimary: { en: 'See the ten packs', ar: 'شاهد العبوات العشر' },
   ctaSecondary: { en: 'Our story', ar: 'قصتنا' },
-  cue: { en: 'Scroll to descend', ar: 'مرّر للنزول' },
+  cue: { en: 'Scroll to explore', ar: 'مرّر للاستكشاف' },
   alt: {
     en: 'Date palms in rows beneath the Hajar mountains at golden hour (illustrative image)',
     ar: 'صفوف من النخيل تحت جبال الحجر في ضوء الغروب (صورة توضيحية)',
@@ -131,7 +131,7 @@ export type Beat = {
 }
 
 export const descent = {
-  eyebrow: { en: 'Chapter 03 · From soil to harvest', ar: 'الفصل 03 · من التربة إلى الحصاد' },
+  eyebrow: { en: 'From soil to harvest', ar: 'من التربة إلى الحصاد' },
   titleA: { en: 'How good nutrition', ar: 'كيف تصل التغذية الجيدة' },
   titleB: { en: 'goes deep.', ar: 'إلى العمق.' },
   intro: {
@@ -141,7 +141,7 @@ export const descent = {
   depth: { en: 'Depth', ar: 'العمق' },
   illustrative: { en: 'Illustrative cross-section', ar: 'مقطع توضيحي' },
   sampleLabel: { en: 'Sample', ar: 'عيّنة' },
-  seeProduct: { en: 'See it in the spotlight', ar: 'شاهده في العرض' },
+  seeProduct: { en: 'See the pack', ar: 'شاهد العبوة' },
   strata: [
     { id: 'surface', y: 520, label: { en: 'Surface', ar: 'السطح' } },
     { id: 'topsoil', y: 560, label: { en: 'Topsoil', ar: 'التربة السطحية' } },
@@ -307,7 +307,7 @@ export const beats: Beat[] = [
 ]
 
 export const grade = {
-  eyebrow: { en: 'Chapter 04 · Reading a grade', ar: 'الفصل 04 · قراءة الدرجة' },
+  eyebrow: { en: 'Reading a grade', ar: 'قراءة الدرجة' },
   titleA: { en: 'Three numbers on every bag.', ar: 'ثلاثة أرقام على كل كيس.' },
   titleB: { en: 'Here is how to read them.', ar: 'وهكذا تُقرأ.' },
   body: {
@@ -359,7 +359,7 @@ export const grade = {
 }
 
 export const spotlight = {
-  eyebrow: { en: 'Chapter 05 · The ten packs', ar: 'الفصل 05 · العبوات العشر' },
+  eyebrow: { en: 'The ten packs', ar: 'العبوات العشر' },
   titleA: { en: 'Ten packs.', ar: 'عشر عبوات.' },
   titleB: { en: 'Straight from the shelf.', ar: 'مباشرة من الرف.' },
   intro: {
@@ -392,12 +392,12 @@ export const shelf = {
 }
 
 export const farm = {
-  eyebrow: { en: 'Chapter 07 · Beyond the bag', ar: 'الفصل 07 · أبعد من الكيس' },
+  eyebrow: { en: 'Beyond the bag', ar: 'أبعد من الكيس' },
   titleA: { en: 'Everything the farm needs,', ar: 'كل ما تحتاجه المزرعة،' },
   titleB: { en: 'in one cooperative.', ar: 'في جمعية واحدة.' },
   intro: {
-    en: 'Eight shelves, from crop protection to feed grains. Photographs in this chapter are illustrative until the cooperative’s own are supplied.',
-    ar: 'ثمانية رفوف، من وقاية المحاصيل إلى الحبوب العلفية. صور هذا الفصل توضيحية إلى حين توفير صور الجمعية.',
+    en: 'Seven ranges, from fertilisers to equipment. Photographs here are illustrative until the cooperative’s own are supplied.',
+    ar: 'سبعة رفوف، من الأسمدة إلى المعدات. الصور هنا توضيحية إلى حين توفير صور الجمعية.',
   },
   crop: { en: 'For the crop', ar: 'للمحصول' },
   herd: { en: 'For the herd', ar: 'للقطيع' },

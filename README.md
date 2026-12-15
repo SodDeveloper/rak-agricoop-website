@@ -12,7 +12,7 @@ Every page uses a light surface: white, ivory, pale sage or warm sand. The heade
 
 | Section | What it holds |
 | --- | --- |
-| Home | History, vision, mission, board seats, a draft chairman’s message, partner slots, achievements, news and sustainability. Names and news stay marked “To be confirmed”. |
+| Home | History, vision, mission, board seats, a draft chairman’s message, partner slots, achievements, news and sustainability. Names and news stay marked “To be confirmed”. Then the product story: a pinned soil-to-harvest descent, how to read a grade, a pinned spotlight on the ten photographed packs and a horizontal track through the product ranges. |
 | Products | Fertilizers, pesticides, seeds, feeds, soil amendments, irrigation and equipment, with category tabs and live search. The ten photographed packs stay in the category they actually belong to. |
 | Services | Technical advice, farm management, greenhouse and irrigation projects, machinery rental, and pest control management, plus an enquiry form. |
 | Projects | Government and private project slots, case studies, and impact indicators labelled as samples until the cooperative confirms them. |
@@ -22,15 +22,20 @@ Every page uses a light surface: white, ivory, pale sage or warm sand. The heade
 
 Search in the header looks through products, services, projects and the knowledge centre in English and Arabic, then opens the matching section.
 
+Scrolling animates the home page: the hero folds into the history arch, and each chapter of the product story pins while it plays. The other sections reveal their content as it scrolls in, and the Products grid re-flows when a tab or search changes it.
+
 URL switches:
 
 - `?lang=ar` opens the Arabic page (`lang="ar"`, `dir="rtl"`).
+- `?static=1` turns off scroll animation. The same static layout is used automatically when the system asks for reduced motion.
 - `#products`, `#services`, `#projects`, `#knowledge`, `#about` and `#contact` open those sections. A second part, such as `#products/agri-20`, scrolls to that item.
 
 ## Architecture
 
 - **Build:** Vite multi-page build with three HTML entries: `index.html`, `privacy/index.html` and `404.html`. A small plugin in `vite.config.ts` writes `dist/.nojekyll` and fails the build if any of the three pages is missing.
-- **UI:** React 19 and TypeScript. Sections live in `src/views/`. Design tokens (colour, type scale, spacing) live in `src/styles/tokens.css`.
+- **UI:** React 19 and TypeScript. Sections live in `src/views/`, and the home page's scroll chapters in `src/chapters/` with their styles in `src/styles/scenes.css`. Design tokens (colour, type scale, spacing) live in `src/styles/tokens.css`.
+- **Motion:** GSAP ScrollTrigger, SplitText, DrawSVG and Flip. Lenis smooths the wheel on fine-pointer devices only, so touch scrolling stays native. `useScene` in `src/lib/motion.tsx` builds a chapter's timelines only when motion is on, and `src/lib/reveal.ts` holds the reveals shared by every section. An inline script in each HTML entry sets `is-motion` or `is-static` on `<html>` before first paint, so the static layout never flashes the animated one.
+- **Pinned scenes:** these pin below the header, whose rendered height is published as `--hdr-h`, and size themselves to the first viewport height (`--app-h`), so mobile toolbars appearing and disappearing do not resize them mid-scroll.
 - **Content:** shared copy is in `src/content/site.ts` as `{ en, ar }` pairs. The newer sections are in `src/content/ia.ts`. Product data is in `src/content/products.ts`.
 - **Arabic and RTL:** Arabic sets `dir="rtl"` on `<html>`. Layout uses logical CSS properties. Phone numbers and email addresses are isolated in `<bdi dir="ltr">` so they never reorder.
 - **Type:** English uses Bricolage Grotesque, with Instrument Serif accents and IBM Plex Mono labels. Arabic uses Noto Kufi Arabic for display, IBM Plex Sans Arabic for body text and Noto Naskh Arabic for serif accents. All fonts are self-hosted.
@@ -84,6 +89,6 @@ The form builds a WhatsApp message from what the visitor typed and opens WhatsAp
 ## Checking a build
 
 1. Run `npm run build`. It must finish without TypeScript or Vite errors.
-2. Run `npm run preview` and open `/rak-agricoop-website/`, `/rak-agricoop-website/?lang=ar` and `/rak-agricoop-website/#products`.
+2. Run `npm run preview` and open `/rak-agricoop-website/`, `/rak-agricoop-website/?lang=ar`, `/rak-agricoop-website/?static=1` and `/rak-agricoop-website/#products`.
 3. Confirm that `/rak-agricoop-website/privacy/` returns HTTP 200 and that an unknown path shows the 404 page.
 4. Check phone widths from 360px up in both languages. Nothing should scroll sideways.
