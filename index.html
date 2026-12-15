@@ -41,6 +41,11 @@
         var q = new URLSearchParams(location.search)
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         root.classList.add(q.has('static') || reduce ? 'is-static' : 'is-motion')
+        // The opening intro is for a visit that lands on the home page; deep links and ?intro=0 skip it.
+        var hash = location.hash
+        if (!q.has('static') && !reduce && q.get('intro') !== '0' && (!hash || hash === '#home')) {
+          root.classList.add('is-intro')
+        }
         var lang = q.get('lang')
         if (lang !== 'ar' && lang !== 'en') {
           try {

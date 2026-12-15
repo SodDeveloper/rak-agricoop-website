@@ -1,0 +1,109 @@
+/*
+ * Opening intro: a light curtain over the home landing, motion mode only (index.html sets `is-intro`). The
+ * cooperative's mark settles in a drawn ring, then a widening aperture opens the curtain onto the hero.
+ */
+
+.intro {
+  --hole: 0%;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(70% 60% at 50% 45%, #fffdf8 0%, var(--ivory) 58%, var(--parchment) 100%);
+  color: var(--ink);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 0.6%));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 0.6%));
+}
+
+.intro-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  text-align: center;
+}
+
+.intro-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(150px, 18vw, 220px);
+  aspect-ratio: 1;
+}
+
+.intro-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.intro-ring {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+}
+
+.intro-mark {
+  width: 70%;
+  height: auto;
+}
+
+.intro-word {
+  display: flex;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  color: var(--emerald);
+}
+
+:root[lang='ar'] .intro-word {
+  padding-top: 0.1em;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.intro-word > span {
+  display: inline-block;
+}
+
+.intro-sub {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+:root[lang='ar'] .intro-sub {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.intro-skip {
+  position: absolute;
+  inset-inline-end: var(--gutter);
+  bottom: 2rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.intro-skip:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}

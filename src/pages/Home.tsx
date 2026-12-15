@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, type ComponentType, type RefObject } from 'react'
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
+import { Intro } from '../components/Intro'
 import { SearchDialog } from '../components/SearchDialog'
 import { name, primaryNav, type ViewId } from '../content/site'
 import { LanguageProvider, useLang } from '../lib/i18n'
@@ -136,6 +137,7 @@ function Shell({ place }: { place: RefObject<Place | null> }) {
 
   return (
     <>
+      <Intro />
       <Header />
       <main id="main" ref={main}>
         <View key={motion ? lang : 'static'} />
