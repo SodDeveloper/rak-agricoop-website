@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { BadgeList, Grade, Illus, NpkBars, PackImage, SceneImage } from '../components/Bits'
 import { catalogTabs, productUi, ranges } from '../content/ia'
 import { catalogFor, productById, productWhatsApp, productsFor, shortName, type CatalogId, type Product } from '../content/products'
 import { textMatches } from '../content/search'
 import { shelf, spotlight, WHATSAPP } from '../content/site'
+import { Flip, gsap } from '../lib/gsap'
 import { useLang } from '../lib/i18n'
+import { refreshAll, useMotion } from '../lib/motion'
+import { settleReveals } from '../lib/reveal'
 import { useSite } from '../lib/router'
 
 type Range = (typeof ranges)[number]
@@ -32,7 +35,10 @@ function packHaystack(product: Product, range: Range | undefined) {
 export function ProductsView() {
   const { tr, lang } = useLang()
   const { route, navigate, tick } = useSite()
+  const motion = useMotion()
   const [query, setQuery] = useState('')
+  const grid = useRef<HTMLUListElement>(null)
+  const flipState = useRef<{ state: Flip.FlipState; key: string } | null>(null)
   const focus = route.focus
   const cat: CatalogId | 'all' =
     focus?.startsWith('cat-') && catalogIds.has(focus.slice(4) as CatalogId)
@@ -43,6 +49,39 @@ export function ProductsView() {
   useEffect(() => {
     if (openId) setQuery('')
   }, [openId, tick])
+
+  /** Packs that stay in the grid glide to their new places when a tab or the search changes it. */
+  const gridKey = `${cat}|${query}`
+  const captureGrid = (nextKey: string) => {
+    if (!motion || !grid.current || nextKey === gridKey) return
+    const items = grid.current.querySelectorAll(':scope > li')
+    settleReveals(items)
+    flipState.current = { state: Flip.getState(items), key: nextKey }
+  }
+
+  // Tabs change the route through the hash, a moment after the click; animate once the grid has the new key.
+  useLayoutEffect(() => {
+    const pending = flipState.current
+    if (!pending || pending.key !== gridKey || !grid.current) return
+    flipState.current = null
+    Flip.from(pending.state, {
+      targets: grid.current.querySelectorAll(':scope > li'),
+      duration: 0.75,
+      ease: 'soft',
+      stagger: 0.025,
+      onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.15, ease: 'soft' }),
+      onComplete: refreshAll,
+    })
+  })
+
+  useLayoutEffect(() => {
+    const fills = grid.current?.querySelectorAll('.is-open .npk-fill')
+    if (!motion || !fills?.length) return
+    const tween = gsap.from(fills, { scaleX: 0, duration: 1.1, stagger: 0.08, delay: 0.2, ease: 'soft' })
+    return () => {
+      tween.revert()
+    }
+  }, [motion, openId])
 
   const active = cat === 'all' ? undefined : ranges.find((range) => range.id === cat)
   const packs = productsFor(cat).filter((product) => {
@@ -73,7 +112,10 @@ export function ProductsView() {
           <span className="sr-only">{tr(productUi.searchLabel)}</span>
           <input
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              captureGrid(`${cat}|${event.target.value}`)
+              setQuery(event.target.value)
+            }}
             placeholder={tr(productUi.search)}
             type="search"
           />
@@ -87,7 +129,10 @@ export function ProductsView() {
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => navigate('products', tab.id === 'all' ? undefined : `cat-${tab.id}`)}
+                onClick={() => {
+                  captureGrid(`${tab.id}|${query}`)
+                  navigate('products', tab.id === 'all' ? undefined : `cat-${tab.id}`)
+                }}
               >
                 {tr(tab.label)}
               </button>
@@ -104,7 +149,7 @@ export function ProductsView() {
 
       {packs.length === 0 ? <p className="empty-note">{tr(query.trim() ? productUi.emptyPacks : productUi.emptyRange)}</p> : null}
 
-      <ul className="pack-grid">
+      <ul className="pack-grid" ref={grid}>
         {packs.map((product) => {
           const open = openId === product.id
           return (
