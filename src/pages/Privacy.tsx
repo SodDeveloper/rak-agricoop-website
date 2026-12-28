@@ -20,6 +20,7 @@ function PrivacyBody() {
           <p className="page-updated">{tr(privacy.updated)}</p>
         </div>
         <div className="page-body">
+          <p className="lede">{tr(privacy.intro)}</p>
           {privacy.sections.map((section, index) => (
             <section key={section.title.en} className="page-section">
               <span className="page-num">{String(index + 1).padStart(2, '0')}</span>
@@ -29,6 +30,7 @@ function PrivacyBody() {
               </p>
             </section>
           ))}
+          <p className="page-updated">{tr(privacy.place)}</p>
         </div>
         <a className="btn btn-solid" href={withLang(BASE, lang)}>
           <ArrowIcon className="is-back" />

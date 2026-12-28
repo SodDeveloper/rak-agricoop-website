@@ -103,7 +103,6 @@ export function Footer() {
           </a>
         )}
       </div>
-      {lang === 'ar' ? <p className="site-ftr-draft">{footer.arDraft.ar}</p> : null}
     </footer>
   )
 }

@@ -5,9 +5,11 @@ import { HomeHero } from '../chapters/HomeHero'
 import { RangeTrack } from '../chapters/RangeTrack'
 import { Spotlight } from '../chapters/Spotlight'
 import { PackImage } from '../components/Bits'
-import { achievements, boardRoles, draftFlag, home, newsSlots, toConfirm } from '../content/ia'
+import { ArrowIcon } from '../components/Icons'
+import { achievements, home, newsSlots, numbers, partners } from '../content/ia'
 import { products } from '../content/products'
-import { cooperative, name, type ViewId } from '../content/site'
+import { name, type ViewId } from '../content/site'
+import { asset } from '../content/types'
 import { useLang } from '../lib/i18n'
 import { useMotion } from '../lib/motion'
 import { pathFor, useSite } from '../lib/router'
@@ -26,91 +28,111 @@ export function HomeView() {
     <div className="view view-home">
       <HomeHero />
 
-      <section className="band band-white hist-more">
-        <div className="band-inner">
-          <p className="quiet">{tr(home.historyNote)}</p>
-          <dl className="fact-row">
-            {cooperative.facts.map((fact) => (
-              <div key={fact.value.en}>
-                <dt>{tr(fact.value)}</dt>
-                <dd>{tr(fact.label)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="band band-sage">
-        <div className="band-inner split">
-          <article id="vision">
-            <p className="eyebrow">{tr(home.visionEyebrow)}</p>
-            <h2>{tr(home.visionTitle)}</h2>
-            <span className="draft-flag">{tr(draftFlag)}</span>
-            <p className="lede">{tr(home.vision)}</p>
-            <p className="quiet">{tr(home.visionNote)}</p>
-          </article>
-          <article id="mission">
-            <p className="eyebrow">{tr(home.missionEyebrow)}</p>
-            <h2>{tr(home.missionTitle)}</h2>
-            <p className="lede">{tr(cooperative.mission)}</p>
-            <ul className="pillar-list">
-              {cooperative.pillars.map((pillar) => (
-                <li key={pillar.title.en}>
-                  <strong>{tr(pillar.title)}</strong>
-                  <span>{tr(pillar.body)}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section className="band band-ivory" id="board">
+      <section className="numbers band band-white hist-more" id="numbers">
         <div className="band-inner">
           <header className="section-head">
-            <p className="eyebrow">{tr(home.boardEyebrow)}</p>
-            <h2 className="display-m">{tr(home.boardTitle)}</h2>
-            <p className="lede">{tr(home.boardLead)}</p>
+            <p className="eyebrow">{tr(home.numbersEyebrow)}</p>
+            <h2 className="display-m">{tr(home.numbersTitle)}</h2>
+            <p className="lede">{tr(home.numbersLead)}</p>
           </header>
-          <ul className="seat-grid">
-            {boardRoles.map((role, index) => (
-              <li className="seat" key={`${role.en}-${index}`}>
-                <span className="seat-avatar" aria-hidden="true" />
-                <p className="seat-role">{tr(role)}</p>
-                <p className="seat-name">{tr(toConfirm)}</p>
+          <ul className="stat-grid">
+            {numbers.map((item) => (
+              <li className="stat-card" key={item.value}>
+                <strong className="stat-value" dir="ltr">
+                  {item.value}
+                </strong>
+                <span className="stat-label">{tr(item.label)}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
+      <section className="band band-ivory" id="about-us">
+        <div className="band-inner about-grid">
+          <header className="section-head">
+            <p className="eyebrow">{tr(home.aboutEyebrow)}</p>
+            <h2 className="display-m">{tr(home.aboutTitle)}</h2>
+            <div className="hero-actions">
+              <a className="btn btn-ghost" href={href('about')} onClick={(event) => go(event, 'about')}>
+                {tr(home.aboutMore)}
+                <ArrowIcon size={18} />
+              </a>
+            </div>
+          </header>
+          <div className="about-copy">
+            {home.aboutBody.map((paragraph) => (
+              <p key={paragraph.en}>{tr(paragraph)}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band band-sage">
+        <div className="band-inner split">
+          <article id="vision">
+            <h2>{tr(home.visionHeading)}</h2>
+            <p className="lede">{tr(home.visionOfficial)}</p>
+          </article>
+          <article id="mission">
+            <h2>{tr(home.missionHeading)}</h2>
+            <p className="lede">{tr(home.missionOfficial)}</p>
+          </article>
+        </div>
+      </section>
+
       <section className="band band-sand" id="chairman">
-        <div className="band-inner quote-wrap">
-          <p className="eyebrow">{tr(home.chairmanEyebrow)}</p>
-          <h2 className="display-m">{tr(home.chairmanTitle)}</h2>
-          <blockquote>
-            <p>{tr(home.chairman)}</p>
-            <footer>
-              <span className="draft-flag">{tr(draftFlag)}</span>
-              <cite>{tr(home.chairmanSign)}</cite>
-            </footer>
-          </blockquote>
+        <div className="band-inner chairman">
+          <figure className="chairman-photo">
+            <img
+              src={asset('media/chairman.jpg')}
+              width={371}
+              height={371}
+              alt={tr(home.chairmanPhotoAlt)}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div className="chairman-copy">
+            <header className="section-head">
+              <p className="eyebrow">{tr(home.chairmanEyebrowNew)}</p>
+              <h2 className="display-m">{tr(home.chairmanTitleNew)}</h2>
+            </header>
+            <blockquote>
+              {home.chairmanBody.map((paragraph) => (
+                <p key={paragraph.en}>{tr(paragraph)}</p>
+              ))}
+              <footer>
+                <p className="chairman-name">{tr(home.chairmanName)}</p>
+                <p>{tr(home.chairmanRole)}</p>
+                <p>{tr(home.chairmanOrg)}</p>
+              </footer>
+            </blockquote>
+          </div>
         </div>
       </section>
 
       <section className="band band-white" id="partners">
         <div className="band-inner">
           <header className="section-head">
-            <p className="eyebrow">{tr(home.partnersEyebrow)}</p>
-            <h2 className="display-m">{tr(home.partnersTitle)}</h2>
-            <p className="lede">{tr(home.partnersLead)}</p>
+            <p className="eyebrow">{tr(home.partnersEyebrowNew)}</p>
+            <h2 className="display-m">{tr(home.partnersTitleNew)}</h2>
+            <p className="lede">{tr(home.partnersLeadNew)}</p>
           </header>
           <ul className="partner-grid">
-            {['p1', 'p2', 'p3', 'p4'].map((id) => (
-              <li key={id}>
-                <span className="partner-mark" aria-hidden="true" />
-                <strong>{tr(home.partnerSlot)}</strong>
-                <span>{tr(toConfirm)}</span>
+            {partners.map((partner) => (
+              <li key={partner.file}>
+                <span className="partner-logo">
+                  <img
+                    src={asset(`media/partners/${partner.file}`)}
+                    width={480}
+                    height={240}
+                    alt={tr(partner.name)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span className="partner-name">{tr(partner.name)}</span>
               </li>
             ))}
           </ul>
@@ -143,12 +165,10 @@ export function HomeView() {
             <p className="lede">{tr(home.newsLead)}</p>
           </header>
           <ul className="news-grid">
-            {newsSlots.map((id, index) => (
+            {newsSlots.map((id) => (
               <li key={id} id={id}>
-                <span className="draft-flag">{tr(toConfirm)}</span>
-                <h3>
-                  {tr(home.newsItemTitle)} {index + 1}
-                </h3>
+                <span className="draft-flag">{tr(home.newsSoon)}</span>
+                <h3>{tr(home.newsSoonTitle)}</h3>
                 <p>{tr(home.newsItemBody)}</p>
               </li>
             ))}

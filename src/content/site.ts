@@ -396,11 +396,11 @@ export const farm = {
   titleA: { en: 'Everything the farm needs,', ar: 'كل ما تحتاجه المزرعة،' },
   titleB: { en: 'in one cooperative.', ar: 'في جمعية واحدة.' },
   intro: {
-    en: 'Seven ranges, from fertilisers to equipment. Photographs here are illustrative until the cooperative’s own are supplied.',
-    ar: 'سبعة رفوف، من الأسمدة إلى المعدات. الصور هنا توضيحية إلى حين توفير صور الجمعية.',
+    en: 'Seven ranges, from fertilisers to equipment. Selected categories show real store photographs; other category images are illustrative until supplied.',
+    ar: 'سبعة رفوف، من الأسمدة إلى المعدات. تعرض بعض الأقسام صوراً حقيقية من المتجر، وصور الأقسام الأخرى توضيحية إلى حين توفيرها.',
   },
   crop: { en: 'For the crop', ar: 'للمحصول' },
-  herd: { en: 'For the herd', ar: 'للقطيع' },
+  herd: { en: 'Animal feeds', ar: 'أعلاف حيوانية' },
   herdLine: {
     en: 'Feed for sheep, cattle and poultry, from the same counter.',
     ar: 'أعلاف للأغنام والأبقار والدواجن، من المكان نفسه.',
@@ -604,7 +604,7 @@ export const footer = {
   explore: { en: 'Explore', ar: 'استكشف' },
   reach: { en: 'Reach us', ar: 'تواصل معنا' },
   follow: { en: 'Follow', ar: 'تابعنا' },
-  privacy: { en: 'Privacy policy (draft)', ar: 'سياسة الخصوصية (مسودة)' },
+  privacy: { en: 'Privacy policy', ar: 'سياسة الخصوصية' },
   preview: { en: 'Preview site · not indexed', ar: 'موقع معاينة · غير مفهرس' },
   rights: {
     en: '© 2026 AGRICOOP – RAK Cooperative Agricultural',
@@ -634,58 +634,63 @@ export const ui = {
 }
 
 export const privacy = {
-  eyebrow: { en: 'Privacy policy · Draft for approval', ar: 'سياسة الخصوصية · مسودة للاعتماد' },
-  title: { en: 'Privacy policy', ar: 'سياسة الخصوصية' },
-  updated: { en: 'Draft prepared December 2026', ar: 'مسودة أُعدّت في ديسمبر 2026' },
+  eyebrow: { en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
+  title: { en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
+  updated: { en: 'Ras Alkhaimah Agricultural Cooperative – AGRICOOP', ar: 'جمعية رأس الخيمة التعاونية الزراعية – AGRICOOP' },
+  intro: {
+    en: 'Ras Alkhaimah Agricultural Cooperative is committed to protecting the privacy of its website visitors and customers and maintaining the confidentiality of their personal data in accordance with applicable laws in the United Arab Emirates.',
+    ar: 'تلتزم جمعية رأس الخيمة التعاونية الزراعية بحماية خصوصية زوار موقعها الإلكتروني وعملائها، والمحافظة على سرية بياناتهم الشخصية وفقاً للتشريعات المعمول بها في دولة الإمارات العربية المتحدة.',
+  },
+  place: { en: 'Ras Al Khaimah – United Arab Emirates', ar: 'رأس الخيمة – الإمارات العربية المتحدة' },
   back: { en: 'Back to the website', ar: 'العودة إلى الموقع' },
   sections: [
     {
-      title: { en: 'Who we are', ar: 'من نحن' },
+      title: { en: 'Collection and Use of Information', ar: 'جمع المعلومات واستخدامها' },
       body: {
-        en: 'AGRICOOP – RAK Cooperative Agricultural (جمعية رأس الخيمة التعاونية الزراعية), E18, Al Digdaga, Ras Al Khaimah, UAE. Phone +971 7 246 2828. Email info@rakagriculture.com.',
-        ar: 'أجريكوب – جمعية رأس الخيمة التعاونية الزراعية، E18، الدقداقة، رأس الخيمة، الإمارات العربية المتحدة. الهاتف +971 7 246 2828. البريد info@rakagriculture.com.',
+        en: 'We may collect personal data, such as names, phone numbers, email addresses and information related to product and service requests and agricultural consultations, to provide our services, improve the user experience and communicate with customers.',
+        ar: 'قد نقوم بجمع البيانات الشخصية، مثل الاسم ورقم الهاتف والبريد الإلكتروني والمعلومات المتعلقة بطلبات المنتجات والخدمات والاستشارات الزراعية، بهدف تقديم خدماتنا وتحسين تجربة المستخدم والتواصل مع العملاء.',
       },
     },
     {
-      title: { en: 'This page is a draft', ar: 'هذه الصفحة مسودة' },
+      title: { en: 'Data Protection and Sharing', ar: 'حماية المعلومات ومشاركتها' },
       body: {
-        en: 'This text is a draft so the cooperative has a stable public address for review, including for Meta and WhatsApp Business. It is not the cooperative’s approved privacy policy until the cooperative says so.',
-        ar: 'هذا النص مسودة كي يكون للجمعية عنوان عام ثابت للمراجعة، بما في ذلك لمتطلبات ميتا وواتساب للأعمال. وليس سياسة الخصوصية المعتمدة للجمعية إلى أن تعتمدها.',
+        en: 'We take appropriate technical and administrative measures to protect personal data. We do not sell personal data or share it with third parties except as necessary to provide services or comply with legal obligations.',
+        ar: 'نتخذ التدابير الفنية والإدارية المناسبة لحماية البيانات الشخصية. ولا نقوم ببيعها أو مشاركتها مع أطراف أخرى إلا بالقدر اللازم لتقديم الخدمات أو الوفاء بالالتزامات القانونية.',
       },
     },
     {
-      title: { en: 'This preview website', ar: 'موقع المعاينة هذا' },
+      title: { en: 'Cookies', ar: 'ملفات تعريف الارتباط' },
       body: {
-        en: 'The site is a static preview. The enquiry form does not send messages to a server or a CRM. It opens WhatsApp with the words you typed, on your own device. If a popup is blocked, use the link shown after you submit.',
-        ar: 'الموقع معاينة ثابتة. نموذج الاستفسار لا يرسل الرسائل إلى خادم أو نظام إدارة. إنه يفتح واتساب بالنص الذي كتبته، على جهازك. إذا حُجب الإطار المنبثق، استخدم الرابط الذي يظهر بعد الإرسال.',
+        en: 'The website may use cookies to improve the browsing experience and analyse website performance. Users can manage their preferences through browser settings or available consent tools.',
+        ar: 'قد يستخدم الموقع ملفات تعريف الارتباط لتحسين تجربة التصفح وتحليل أداء الموقع، ويمكن للمستخدم إدارة تفضيلاته من خلال إعدادات المتصفح أو أدوات الموافقة المتاحة.',
       },
     },
     {
-      title: { en: 'What is stored on your device', ar: 'ما يُحفظ على جهازك' },
+      title: { en: 'Data Retention and User Rights', ar: 'الاحتفاظ بالبيانات وحقوق المستخدم' },
       body: {
-        en: 'The site does not set tracking cookies. Your language choice may be saved in local storage on your device so the next visit opens in the same language. You can clear it in your browser.',
-        ar: 'لا يضع الموقع ملفات تتبّع. قد يُحفظ اختيار اللغة في التخزين المحلي على جهازك لتُفتح الزيارة التالية باللغة نفسها. يمكنك مسحه من المتصفح.',
+        en: 'We retain data for as long as necessary to provide services and meet legal obligations. Users may request access to, correction or deletion of their personal data, or object to its processing, in accordance with applicable laws.',
+        ar: 'نحتفظ بالبيانات للمدة اللازمة لتقديم الخدمات والوفاء بالالتزامات القانونية. ويحق للمستخدم طلب الوصول إلى بياناته الشخصية أو تعديلها أو حذفها أو الاعتراض على معالجتها، وفقاً للتشريعات المعمول بها.',
       },
     },
     {
-      title: { en: 'When you contact us', ar: 'عندما تتواصل معنا' },
+      title: { en: 'External Links', ar: 'الروابط الخارجية' },
       body: {
-        en: 'If you email, phone, or message on WhatsApp, we receive what you choose to send. Those services have their own privacy terms. Please do not send passwords, identity documents, or payment card numbers through the form.',
-        ar: 'إذا راسلتنا بالبريد أو الهاتف أو واتساب، فإننا نستلم ما تختار إرساله. ولتلك الخدمات شروط خصوصية خاصة بها. يرجى عدم إرسال كلمات المرور أو وثائق الهوية أو أرقام بطاقات الدفع عبر النموذج.',
+        en: 'The website may contain links to external websites. The Cooperative is not responsible for the privacy practices of those websites.',
+        ar: 'قد يتضمن الموقع روابط لمواقع خارجية، ولا تتحمل الجمعية مسؤولية سياسات الخصوصية الخاصة بتلك المواقع.',
       },
     },
     {
-      title: { en: 'Links that leave this site', ar: 'روابط تغادر هذا الموقع' },
+      title: { en: 'Policy Updates', ar: 'تحديث السياسة' },
       body: {
-        en: 'WhatsApp, maps, and social profiles open outside this website. What happens there is covered by those services, not by this draft.',
-        ar: 'واتساب والخرائط وحسابات التواصل تفتح خارج هذا الموقع. وما يجري هناك يخضع لتلك الخدمات، لا لهذه المسودة.',
+        en: 'The Cooperative may update this Privacy Policy from time to time. Any changes will be published on the website.',
+        ar: 'يجوز للجمعية تحديث سياسة الخصوصية من وقت لآخر، ويتم نشر أي تعديلات على الموقع الإلكتروني.',
       },
     },
     {
-      title: { en: 'Ask a privacy question', ar: 'سؤال عن الخصوصية' },
+      title: { en: 'Contact Us', ar: 'التواصل معنا' },
       body: {
-        en: 'Write to info@rakagriculture.com. This draft can be replaced when the cooperative publishes its approved policy at this same address.',
-        ar: 'راسلوا info@rakagriculture.com. يمكن استبدال هذه المسودة عندما تنشر الجمعية سياستها المعتمدة على هذا العنوان نفسه.',
+        en: 'For any enquiries regarding privacy or personal data protection, please contact us through the official contact channels listed on the website.',
+        ar: 'لأي استفسارات تتعلق بالخصوصية وحماية البيانات الشخصية، يرجى التواصل معنا عبر قنوات الاتصال الرسمية الموضحة بالموقع.',
       },
     },
   ],

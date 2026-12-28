@@ -13,10 +13,78 @@ export const sampleFigure: Copy = {
 export const home = {
   historyEyebrow: { en: 'History', ar: 'التاريخ' },
   historyTitle: { en: 'A cooperative for the farms of Ras Al Khaimah.', ar: 'جمعية لمزارع رأس الخيمة.' },
-  historyNote: {
-    en: 'This page gives the founding year as 2011, the year used for the cooperative’s public story. The AGRICOOP wordmark prints “Since 2010”. Both stay visible until the cooperative confirms a single public line.',
-    ar: 'تعتمد هذه الصفحة عام 2011 سنة للتأسيس، وهو العام المستخدم في القصة العامة للجمعية. وتطبع علامة أجريكوب عبارة «Since 2010». يبقى الاثنان ظاهرين إلى أن تعتمد الجمعية صياغة عامة واحدة.',
+  historyEyebrowNew: { en: 'Since 2011 · Ras Al Khaimah', ar: 'منذ 2011 · رأس الخيمة' },
+  historyTitleNew: { en: 'Growing a Sustainable Future Together', ar: 'معاً نزرع مستقبلاً مستداماً' },
+  historyTag: { en: 'Your agricultural partner, from seed to harvest.', ar: 'شريكك في تطوير الزراعة، من البذرة إلى الحصاد.' },
+  historyBody: {
+    en: 'We provide integrated agricultural solutions that combine quality products, technical expertise and modern technologies to empower farmers, enhance productivity and contribute to sustainable food security in the United Arab Emirates.',
+    ar: 'نوفر حلولاً زراعية متكاملة تجمع بين جودة المنتجات والخبرة الفنية والتقنيات الحديثة، لتمكين المزارعين وتعزيز الإنتاجية والمساهمة في تحقيق الأمن الغذائي المستدام في دولة الإمارات العربية المتحدة.',
   },
+  numbersEyebrow: { en: 'AGRICOOP in Numbers', ar: 'الجمعية في أرقام' },
+  numbersTitle: { en: 'A Journey of Growth and Achievement', ar: 'مسيرة من العطاء والإنجاز' },
+  numbersLead: { en: 'Since 2011 — Growing agricultural expertise.', ar: 'منذ 2011 — خبرة متنامية في القطاع الزراعي.' },
+  aboutEyebrow: { en: 'About the cooperative', ar: 'عن الجمعية' },
+  aboutTitle: { en: 'Deep Roots. Forward Vision.', ar: 'جذور راسخة... ورؤية نحو المستقبل' },
+  aboutMore: { en: 'Learn More About Us', ar: 'تعرف علينا' },
+  aboutBody: [
+    {
+      en: 'Established in 2011, Ras Al Khaimah Agricultural Cooperative supports the agricultural sector and partners with farmers to enhance productivity and promote sustainable development.',
+      ar: 'تأسست جمعية رأس الخيمة التعاونية الزراعية عام 2011، لتكون داعماً للقطاع الزراعي وشريكاً للمزارعين في تطوير الإنتاج وتحقيق الاستدامة.',
+    },
+    {
+      en: 'We provide agricultural and livestock production inputs, technical and advisory services, and agricultural projects and initiatives in collaboration with public and private sector partners.',
+      ar: 'نعمل على توفير مستلزمات الإنتاج الزراعي والحيواني، وتقديم الخدمات الفنية والاستشارية، وتنفيذ المشاريع والمبادرات الزراعية، بالتعاون مع شركائنا من القطاعين الحكومي والخاص.',
+    },
+    {
+      en: "Our ambition is to build an integrated agricultural ecosystem that combines knowledge, technology and quality products to meet farmers' needs and contribute to the development of agriculture across the UAE.",
+      ar: 'نسعى إلى بناء منظومة زراعية متكاملة تجمع بين المعرفة والتكنولوجيا وجودة المنتجات، بما يلبي احتياجات المزارعين ويسهم في تنمية القطاع الزراعي في دولة الإمارات.',
+    },
+  ],
+  visionHeading: { en: 'Our Vision', ar: 'رؤيتنا' },
+  missionHeading: { en: 'Our Mission', ar: 'رسالتنا' },
+  visionOfficial: {
+    en: 'To cultivate excellence in farming, empower our people, and lead the UAE toward a secure, sustainable, and prosperous agricultural future.',
+    ar: 'أن نرسخ التميز في الزراعة، ونمكّن الإنسان، ونقود مسيرة دولة الإمارات نحو مستقبل زراعي آمن ومستدام ومزدهر.',
+  },
+  missionOfficial: {
+    en: 'To empower farmers through quality agricultural products, specialised technical services and innovative solutions that support productivity, sustainability and food security.',
+    ar: 'تمكين المزارعين من خلال توفير منتجات زراعية عالية الجودة، وخدمات فنية متخصصة، وحلول مبتكرة تدعم الإنتاجية والاستدامة والأمن الغذائي.',
+  },
+  chairmanEyebrowNew: { en: 'Chairman’s Message', ar: 'كلمة رئيس مجلس الإدارة' },
+  chairmanTitleNew: { en: 'Together Towards a Sustainable Agricultural Future', ar: 'معاً نحو مستقبل زراعي مستدام في دولة الامارات' },
+  chairmanPhotoAlt: { en: 'Portrait of Abdullah Khalfan Al Sheraiqi', ar: 'صورة عبدالله خلفان الشريقي' },
+  chairmanBody: [
+    {
+      en: 'Since the establishment of Ras Al Khaimah Agricultural Cooperative in 2011, supporting and empowering farmers and advancing the agricultural sector have been at the heart of our priorities, reflecting our belief in the vital role of agriculture in food security and sustainable development.',
+      ar: 'منذ تأسيس جمعية رأس الخيمة التعاونية الزراعية عام 2011، وضعنا دعم المزارعين وتمكينهم وتطوير القطاع الزراعي في مقدمة أولوياتنا، إيماناً منا بأهمية الزراعة في تحقيق الأمن الغذائي والتنمية المستدامة.',
+    },
+    {
+      en: 'We strive to be a trusted partner to farmers by providing high-quality agricultural inputs, innovative solutions, technical support and agricultural knowledge to enhance productivity and improve farmers’ economic returns.',
+      ar: 'نسعى إلى أن نكون الشريك الموثوق للمزارعين، من خلال توفير مستلزمات الإنتاج الزراعي عالية الجودة، وتقديم الحلول المبتكرة والدعم الفني والمعرفي، بما يسهم في رفع كفاءة الإنتاج وتحسين العائد الاقتصادي للمزارعين.',
+    },
+    {
+      en: 'We also believe that collaboration with our partners in the government sector, including the Ministry of Climate Change and Environment, municipalities, and relevant authorities, as well as the private sector across all its segments, is a fundamental pillar in achieving our objectives, keeping pace with agricultural developments, and addressing emerging challenges.',
+      ar: 'كما نؤمن بأن التعاون مع شركائنا في القطاع الحكومي ممثلا في وزارة التغير المناخي والبيئة والبلديات والجهات ذات العلاقة والقطاع الخاص بجميع فئاته يمثل ركيزة أساسية لتحقيق أهدافنا ومواكبة التطورات والتحديات الزراعية.',
+    },
+    {
+      en: 'We reaffirm our commitment to continuous development and innovation, guided by the values of cooperation, quality and trust, to build a more sustainable and prosperous agricultural future for Ras Al Khaimah and the United Arab Emirates.',
+      ar: 'ونجدد التزامنا بمواصلة التطوير والابتكار، وترسيخ قيم التعاون والجودة والثقة، لبناء مستقبل زراعي أكثر استدامة وازدهاراً في إمارة رأس الخيمة ودولة الإمارات العربية المتحدة.',
+    },
+  ],
+  chairmanName: { en: 'Abdullah Khalfan Al Sheraiqi', ar: 'عبدالله خلفان الشريقي' },
+  chairmanRole: { en: 'Chairman of the Board', ar: 'رئيس مجلس الإدارة' },
+  chairmanOrg: { en: 'Ras Al Khaimah Agricultural Cooperative', ar: 'جمعية رأس الخيمة التعاونية الزراعية' },
+  partnersEyebrowNew: { en: 'Our Partners', ar: 'شركاء النجاح' },
+  partnersTitleNew: { en: 'Creating Impact Together', ar: 'معاً نصنع الأثر' },
+  partnersLeadNew: {
+    en: 'We believe collaboration is the foundation of sustainable development. We work with government entities, businesses, institutions and local and international suppliers to deliver meaningful agricultural solutions.',
+    ar: 'نؤمن بأن التعاون هو أساس التنمية المستدامة، ونعمل مع شبكة من الجهات الحكومية والشركات والمؤسسات والموردين المحليين والدوليين لتقديم حلول زراعية ذات قيمة حقيقية.',
+  },
+  newsSoon: { en: 'Coming soon', ar: 'قريباً' },
+  newsSoonTitle: { en: 'News coming soon', ar: 'أخبار قريباً' },
+  boardTitleNew: { en: 'Board of Directors', ar: 'مجلس الإدارة' },
+  boardLeadNew: { en: 'The board for the 2026/2029 term.', ar: 'أعضاء مجلس الإدارة للدورة 2026/2029.' },
+
   visionEyebrow: { en: 'Vision · Draft', ar: 'الرؤية · مسودة' },
   visionTitle: { en: 'Vision', ar: 'الرؤية' },
   vision: {
@@ -99,6 +167,34 @@ export const home = {
   },
 }
 
+export const partners: { file: string; name: Copy }[] = [
+  { file: 'iffco.png', name: { en: 'IFFCO', ar: 'إفكو' } },
+  { file: 'fertil.png', name: { en: 'Fertil – Ruwais Fertilizer', ar: 'فرتيل – أسمدة الرويس' } },
+  { file: 'al-ghurair.png', name: { en: 'Al Ghurair', ar: 'الغرير' } },
+  { file: 'agrivita-en.png', name: { en: 'Agrivita Feed Solutions', ar: 'أجريفيتا لحلول التغذية' } },
+  { file: 'agrivita-ar.png', name: { en: 'Agrivita (Arabic mark)', ar: 'أجريفيتا (الشعار العربي)' } },
+  { file: 'astrachem.png', name: { en: 'Astrachem', ar: 'أستراكيم' } },
+  { file: 'agricultural-materials.png', name: { en: 'Agricultural Materials', ar: 'المواد الزراعية' } },
+  { file: 'al-naboodah-emirates.png', name: { en: 'Al Naboodah / The Emirates', ar: 'النابودة / الإمارات' } },
+]
+
+export const numbers: { value: string; label: Copy }[] = [
+  { value: '99', label: { en: 'Partners and shareholders', ar: 'مزارع شريك ومساهم' } },
+  { value: '750', label: { en: 'Agricultural products', ar: 'منتج زراعي' } },
+  { value: '150', label: { en: 'Livestock products', ar: 'منتج حيواني' } },
+  { value: '240', label: { en: 'Local and international partners and suppliers', ar: 'شريك ومورد محلي ودولي' } },
+]
+
+export const boardMembers: { name: Copy; role: Copy }[] = [
+  { name: { en: 'H.E. Abdullah Khalfan Mohammed Ali Al Sheraiqi', ar: 'سعادة / عبد الله خلفان محمد علي الشريقي' }, role: { en: 'Chairman', ar: 'رئيس المجلس' } },
+  { name: { en: 'Sheikh Muftah bin Ali bin Obaid Al Khatri', ar: 'الشيخ / مفتاح بن علي بن عبيد الخاطري' }, role: { en: 'Vice Chairman', ar: 'نائب رئيس المجلس' } },
+  { name: { en: 'Sultan Abdulla Sultan Alwan Al Habsi', ar: 'سلطان عبد الله سلطان علوان الحبسي' }, role: { en: 'Managing Director', ar: 'العضو المنتدب' } },
+  { name: { en: 'Ali Mohamed Mansour Al Mansoori', ar: 'علي محمد منصور المنصوري' }, role: { en: 'Treasurer', ar: 'أمين الصندوق' } },
+  { name: { en: 'Ahmed Salem Ali Abdulla Al Wali', ar: 'أحمد سالم علي عبد الله الوالي' }, role: { en: 'Secretary', ar: 'أمين السر' } },
+  { name: { en: 'Ali Mohamed Saeed Alwan', ar: 'علي محمد سعيد علوان' }, role: { en: 'Board Member', ar: 'عضو' } },
+  { name: { en: 'Khalifa Saeed Abdulla Al Mesafri', ar: 'خليفة سعيد عبد الله المسافري' }, role: { en: 'Board Member', ar: 'عضو' } },
+]
+
 export const boardRoles: Copy[] = [
   { en: 'Chairman', ar: 'رئيس مجلس الإدارة' },
   { en: 'Vice Chairman', ar: 'نائب رئيس مجلس الإدارة' },
@@ -151,6 +247,8 @@ export const ranges: {
   width: number
   height: number
   alt: Copy
+  /** Real photograph from the cooperative's store: no "Illustrative image" badge. */
+  real?: boolean
 }[] = [
   {
     id: 'fertilizers',
@@ -187,16 +285,17 @@ export const ranges: {
       ar: 'بذور الخيار والطماطم والبامية وغيرها من الخضروات. اسأل عما هو متوفر قبل تخطيط الموسم.',
     },
     image: 'seeds',
-    width: 1024,
-    height: 1024,
-    alt: { en: 'Assorted seeds on linen (illustrative image)', ar: 'بذور متنوعة على قماش (صورة توضيحية)' },
+    width: 864,
+    height: 864,
+    real: true,
+    alt: { en: 'Seed shelves in the AGRICOOP store in Al Digdaga', ar: 'رفوف البذور في متجر أجريكوب بالدقداقة' },
   },
   {
     id: 'feeds',
     title: { en: 'Feeds', ar: 'الأعلاف' },
     body: {
-      en: 'Feed for sheep, cattle and poultry, plus barley, crushed maize and mixed grains. The herd shelves are part of the same counter.',
-      ar: 'أعلاف للأغنام والأبقار والدواجن، مع الشعير والذرة المجروشة والحبوب المخلوطة. رفوف القطيع من المكان نفسه.',
+      en: 'Feed for sheep, cattle and poultry, plus barley, crushed maize and mixed grains. Animal feeds shelves are part of the same counter.',
+      ar: 'أعلاف للأغنام والأبقار والدواجن، مع الشعير والذرة المجروشة والحبوب المخلوطة. رفوف الأعلاف الحيوانية من المكان نفسه.',
     },
     image: 'livestock',
     width: 1152,
@@ -241,11 +340,12 @@ export const ranges: {
       ar: 'خراطيم ومرشات ومصائد سوسة النخيل الحمراء. الأدوات متوفرة في الدقداقة. عبوات مصوّرة لهذا الرف ليست في المعاينة.',
     },
     image: 'tools',
-    width: 1152,
-    height: 864,
+    width: 864,
+    height: 648,
+    real: true,
     alt: {
-      en: 'Sprayer, hose and hand tools on a bench (illustrative image)',
-      ar: 'مرشة وخرطوم وأدوات يدوية على طاولة (صورة توضيحية)',
+      en: 'Lawn mowers at the AGRICOOP store in Al Digdaga',
+      ar: 'جزازات عشب في متجر أجريكوب بالدقداقة',
     },
   },
 ]
@@ -591,10 +691,10 @@ export const about = {
     en: 'Ras Al Khaimah Cooperative Agricultural Society, known here as AGRICOOP. Member-owned, based in Al Digdaga, supplying the farm and the herd.',
     ar: 'جمعية رأس الخيمة التعاونية الزراعية، وتُعرف هنا بأجريكوب. مملوكة لأعضائها، مقرها الدقداقة، وتوفّر حاجة المزرعة والقطيع.',
   },
-  governance: { en: 'Governance', ar: 'الحوكمة' },
+  governance: { en: 'Board of Directors', ar: 'مجلس الإدارة' },
   governanceLead: {
-    en: 'The board is shown as empty seats on the home page and again here. Names are withheld on purpose.',
-    ar: 'يُعرض المجلس كمقاعد فارغة في الصفحة الرئيسية وهنا أيضاً. تُحجب الأسماء عمداً.',
+    en: 'The board for the 2026/2029 term.',
+    ar: 'أعضاء مجلس الإدارة للدورة 2026/2029.',
   },
   visit: { en: 'Visit', ar: 'الزيارة' },
   membershipTitle: { en: 'Membership', ar: 'العضوية' },

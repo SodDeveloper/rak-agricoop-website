@@ -1210,3 +1210,75 @@
     transition: none;
   }
 }
+
+/* 28 Dec 2026: synced with the Odoo 19 module (Mohamed's 27 Dec updates) */
+
+/* Header: the cooperative's mark alone. Footer: the AGRICOOP wordmark alone. */
+:root { --header-h: 96px; }
+.lockup-header { width: 86px; }
+.lockup-footer { width: 190px; align-items: start; }
+.lockup-footer .lockup-word { width: 100%; }
+
+/* Hero history copy (section 02) */
+.hist-tag { font-family: var(--font-serif); font-size: clamp(1.25rem, 1.7vw, 1.7rem); line-height: 1.3; color: var(--emerald); }
+:root[lang='ar'] .hist-tag { line-height: 1.7; }
+
+/* About (section 03) */
+.about-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.4rem, 4vw, 4.5rem); align-items: start; }
+.about-grid .hero-actions { margin-top: 0.6rem; }
+.about-copy { display: grid; gap: 1.1rem; font-size: clamp(1.05rem, 1.25vw, 1.25rem); color: var(--ink-2); }
+.split article h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.2vw, 2.2rem); font-weight: 600; line-height: 1.2; }
+:root[lang='ar'] .split article h2 { line-height: 1.5; }
+
+/* Numbers (section 04) */
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.6vw, 2.6rem); margin-top: clamp(1rem, 2.4vw, 2rem); }
+.stat-card { display: grid; align-content: start; gap: 0.8rem; padding-top: 1.2rem; border-top: 2px solid var(--green); }
+.stat-value { display: block; font-family: 'Bricolage Grotesque Variable', ui-sans-serif, sans-serif; font-weight: 720; font-stretch: 80%; font-size: clamp(4.4rem, 10.4vw, 11rem); line-height: 0.84; letter-spacing: -0.05em; font-variant-numeric: tabular-nums lining-nums; color: var(--emerald); }
+:root[lang='ar'] .stat-value { text-align: right; }
+.stat-label { font-size: clamp(1rem, 1.2vw, 1.2rem); font-weight: 560; line-height: 1.4; color: var(--ink-2); max-width: 18em; }
+
+/* Chairman */
+.chairman { display: grid; grid-template-columns: minmax(220px, 0.62fr) minmax(0, 1.38fr); gap: clamp(1.4rem, 4vw, 4.5rem); align-items: start; }
+.chairman-photo { overflow: hidden; border: 0; outline: 0; padding: 0; margin: 0; background: #9e8230; border-radius: 50%; aspect-ratio: 1 / 1; }
+.chairman-photo img { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; }
+.chairman-copy, .chairman blockquote { display: grid; gap: 1.1rem; }
+.chairman blockquote { margin: 0; font-size: clamp(1.05rem, 1.2vw, 1.2rem); color: var(--ink-2); max-width: 46em; }
+.chairman .section-head .display-m { max-width: 20ch; }
+.chairman footer { padding-top: 1rem; border-top: 1px solid var(--line); line-height: 1.5; font-size: 1rem; }
+.chairman-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 640; color: var(--ink); }
+
+/* Partners */
+.partner-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.partner-grid li { min-height: 0; padding: 1rem; border-style: solid; border-color: var(--line); align-content: center; justify-items: center; gap: 0.5rem; text-align: center; transition: transform 0.5s var(--ease), border-color 0.5s var(--ease); }
+.partner-grid li:hover { border-color: color-mix(in srgb, var(--green) 45%, white); transform: translateY(-3px); }
+.partner-logo { display: block; width: min(100%, 240px); }
+.partner-logo img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; background: white; }
+.partner-grid li .partner-name { color: var(--ink-2); font-size: 0.92rem; font-weight: 560; line-height: 1.4; }
+
+/* News placeholders: sentence case, not the all-caps draft label. */
+.news-grid .draft-flag { text-transform: none; letter-spacing: 0.01em; font-family: var(--font-body); font-size: 0.82rem; }
+
+/* Board list */
+.board-list { margin-top: 1.2rem; border-top: 1px solid var(--line); list-style: none; padding: 0; }
+.board-member { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0.2rem 1.5rem; align-items: baseline; padding: 1.05rem 0; border-bottom: 1px solid var(--line); }
+.board-name { font-family: var(--font-display); font-size: clamp(1.15rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.35; }
+.board-role { color: var(--emerald); font-weight: 560; }
+.prose-block > h2, .prose-block > p { max-width: 46em; }
+.view > section:not(.band, .view-intro, .rak-part, .page):not(.draft-card, .prose-block, .visit-grid, .lineup, .range-block, .band-tight) { width: min(var(--max), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+
+@media (max-width: 1180px) {
+  .stat-value { font-size: clamp(4rem, 15vw, 8.4rem); }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .about-grid, .chairman { grid-template-columns: minmax(0, 1fr); }
+  .chairman-photo { max-width: 320px; }
+  .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  :root { --header-h: 78px; }
+  .lockup-header { width: 68px; }
+  .lockup-footer { width: 160px; }
+  .board-member { grid-template-columns: minmax(0, 1fr); }
+  .stat-label { font-size: 0.95rem; }
+}

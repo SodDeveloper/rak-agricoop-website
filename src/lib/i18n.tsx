@@ -15,7 +15,7 @@ const titles: Record<string, Copy> = {
     en: 'AGRICOOP – RAK Cooperative Agricultural',
     ar: 'أجريكوب – جمعية رأس الخيمة التعاونية الزراعية',
   },
-  privacy: { en: 'Privacy policy (draft) – AGRICOOP', ar: 'سياسة الخصوصية (مسودة) – أجريكوب' },
+  privacy: { en: 'Privacy policy – AGRICOOP', ar: 'سياسة الخصوصية – أجريكوب' },
   notFound: { en: 'Page not found – AGRICOOP', ar: 'الصفحة غير موجودة – أجريكوب' },
 }
 

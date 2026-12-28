@@ -2,7 +2,7 @@ import { useRef, type MouseEvent } from 'react'
 import { Illus, SceneImage } from '../components/Bits'
 import { ArrowDownIcon } from '../components/Icons'
 import { home } from '../content/ia'
-import { cooperative, hero, name, type ViewId } from '../content/site'
+import { hero, name, type ViewId } from '../content/site'
 import { gsap, SplitText } from '../lib/gsap'
 import { useLang } from '../lib/i18n'
 import { whenIntroDone } from '../lib/intro'
@@ -166,9 +166,10 @@ export function HomeHero() {
         <div className="hist-layer" id="history">
           <div className="hist-grid">
             <header className="hist-copy">
-              <p className="eyebrow hist-fade">{tr(home.historyEyebrow)}</p>
-              <h2 className="display-m">{tr(home.historyTitle)}</h2>
-              <p className="lede hist-fade">{tr(cooperative.mission)}</p>
+              <p className="eyebrow hist-fade">{tr(home.historyEyebrowNew)}</p>
+              <h2 className="display-m">{tr(home.historyTitleNew)}</h2>
+              <p className="hist-tag hist-fade">{tr(home.historyTag)}</p>
+              <p className="lede hist-fade">{tr(home.historyBody)}</p>
             </header>
             <div className="hist-arch" aria-hidden="true">
               <div className="hist-arch-slot">

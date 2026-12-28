@@ -248,7 +248,7 @@ export function ProductsView() {
                       height={range.height}
                       sizes="(max-width: 720px) 100vw, 360px"
                     />
-                    <Illus />
+                    {range.real ? null : <Illus />}
                   </div>
                   <div>
                     <h3>{tr(range.title)}</h3>

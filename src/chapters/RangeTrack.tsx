@@ -117,7 +117,7 @@ export function RangeTrack() {
                 <ArrowIcon size={18} />
               </h3>
               <p>{firstSentence(tr(range.body))}</p>
-              <Illus />
+              {range.real ? null : <Illus />}
             </figcaption>
           </figure>
         </a>

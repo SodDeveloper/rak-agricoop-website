@@ -1,5 +1,5 @@
 import { MapPin } from '../components/MapPin'
-import { about, boardRoles, toConfirm } from '../content/ia'
+import { about, boardMembers, home, numbers } from '../content/ia'
 import { address, contact, cooperative, services } from '../content/site'
 import { useLang } from '../lib/i18n'
 
@@ -16,15 +16,43 @@ export function AboutView() {
       </header>
 
       <section className="prose-block" id="about-story">
-        <p>{tr(cooperative.mission)}</p>
-        <dl className="fact-row">
-          {cooperative.facts.map((fact) => (
-            <div key={fact.value.en}>
-              <dt>{tr(fact.value)}</dt>
-              <dd>{tr(fact.label)}</dd>
-            </div>
-          ))}
-        </dl>
+        <h2>{tr(home.aboutTitle)}</h2>
+        {home.aboutBody.map((paragraph) => (
+          <p key={paragraph.en}>{tr(paragraph)}</p>
+        ))}
+      </section>
+
+      <section className="band band-sage">
+        <div className="band-inner split">
+          <article id="vision">
+            <h2>{tr(home.visionHeading)}</h2>
+            <p className="lede">{tr(home.visionOfficial)}</p>
+          </article>
+          <article id="mission">
+            <h2>{tr(home.missionHeading)}</h2>
+            <p className="lede">{tr(home.missionOfficial)}</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="numbers band band-white" id="numbers">
+        <div className="band-inner">
+          <header className="section-head">
+            <p className="eyebrow">{tr(home.numbersEyebrow)}</p>
+            <h2 className="display-m">{tr(home.numbersTitle)}</h2>
+            <p className="lede">{tr(home.numbersLead)}</p>
+          </header>
+          <ul className="stat-grid">
+            {numbers.map((item) => (
+              <li className="stat-card" key={item.value}>
+                <strong className="stat-value" dir="ltr">
+                  {item.value}
+                </strong>
+                <span className="stat-label">{tr(item.label)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="about-pillars" aria-labelledby="pillars-title">
@@ -49,15 +77,14 @@ export function AboutView() {
       <section id="about-board" aria-labelledby="about-board-title">
         <h2 id="about-board-title">{tr(about.governance)}</h2>
         <p className="lede">{tr(about.governanceLead)}</p>
-        <ul className="seat-grid">
-          {boardRoles.map((role, index) => (
-            <li className="seat" key={`${role.en}-${index}`}>
-              <span className="seat-avatar" aria-hidden="true" />
-              <p className="seat-role">{tr(role)}</p>
-              <p className="seat-name">{tr(toConfirm)}</p>
+        <ol className="board-list">
+          {boardMembers.map((member) => (
+            <li className="board-member" key={member.name.en}>
+              <span className="board-name">{tr(member.name)}</span>
+              <span className="board-role">{tr(member.role)}</span>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
       <section id="about-visit" className="visit-grid" aria-labelledby="visit-title">
